@@ -20,102 +20,28 @@
       </form>
 
       <nav class="navigacia" aria-label="Hlavná navigácia">
-        <a href="#aktuality">Aktuality</a>
-        <a href="#ponuka">Online katalóg</a>
-        <a href="#kontakt">Kontakt</a>
-        <a class="prihlasenie" href="#konto">Prihlásiť sa</a>
+        <a class="prihlasenie" href="#konto">Prihlásenie</a>
+        <a class="prihlasenie" href="#registracia">Registrácia</a>
       </nav>
 
-      <button class="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false">
+      <button class="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="hamburger-menu">
         <span></span>
         <span></span>
         <span></span>
       </button>
+
+      <nav class="hamburger-menu" id="hamburger-menu" aria-label="Rozbaľovacia navigácia" hidden>
+        <a href="#index">Domov</a>
+        <a href="#ponuka">Online katalóg</a>
+        <a href="#aktuality">Aktuality</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
     </header>
 
     <main id="index">
       <section class="uvod" aria-labelledby="uvod-nadpis">
-        <div class="uvodny-obrazok" aria-label="Zimná krajina">
-          <svg class="stromcek-scena" viewBox="0 0 640 330" role="img" aria-label="Malý princ a líška ozdobujú vianočný stromček ružou">
-            <defs>
-              <linearGradient id="zimneNebozko" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#c8edfb"/>
-                <stop offset="1" stop-color="#f4fbfd"/>
-              </linearGradient>
-            </defs>
-            <rect width="640" height="330" fill="url(#zimneNebozko)"/>
-            <circle cx="510" cy="56" r="24" fill="#fff4ad" opacity=".95"/>
-            <circle cx="510" cy="56" r="10" fill="#ffdb70"/>
-            <path d="M0 280 Q150 238 300 278 T640 268 V330 H0Z" fill="#fff"/>
-            <path d="M0 302 Q170 270 320 300 T640 290 V330 H0Z" fill="#e4f3f8"/>
-
-            <g class="stromcek">
-              <path d="M315 44 L214 275 H416Z" fill="#287c62"/>
-              <path d="M315 44 L268 165 H362Z" fill="#3a9273"/>
-              <path d="M315 44 L315 275 H416Z" fill="#1f6f5c" opacity=".55"/>
-              <rect x="299" y="270" width="33" height="48" rx="4" fill="#8a6045"/>
-              <path d="M315 55 L225 249 M315 55 L405 249" fill="none" stroke="#c8a85a" stroke-width="3"/>
-              <g fill="#fff2a8" stroke="#e3b843" stroke-width="2">
-                <circle cx="286" cy="118" r="7"/><circle cx="347" cy="145" r="7"/>
-                <circle cx="252" cy="204" r="7"/><circle cx="377" cy="205" r="7"/>
-                <circle cx="316" cy="242" r="7"/><circle cx="301" cy="167" r="7"/>
-              </g>
-              <g fill="#d95d70">
-                <circle cx="277" cy="163" r="9"/><circle cx="369" cy="112" r="9"/>
-                <circle cx="224" cy="255" r="9"/><circle cx="405" cy="256" r="9"/>
-              </g>
-              <g fill="#58b3d2">
-                <circle cx="336" cy="93" r="9"/><circle cx="239" cy="228" r="9"/>
-                <circle cx="388" cy="230" r="9"/>
-              </g>
-              <path d="M315 26 L325 45 L347 48 L331 62 L335 84 L315 73 L295 84 L299 62 L283 48 L305 45Z" fill="#ffd45e" stroke="#fff" stroke-width="3"/>
-            </g>
-
-            <g class="princ-ozdoba">
-              <path d="M172 104 Q182 127 196 145" fill="none" stroke="#d7b875" stroke-width="3"/>
-              <ellipse cx="197" cy="179" rx="45" ry="10" fill="#8bbbd0" opacity=".45"/>
-              <circle cx="199" cy="126" r="19" fill="#efcfad"/>
-              <path d="M181 124 Q182 98 200 96 Q219 98 220 124 Q209 111 199 112 Q188 111 181 124Z" fill="#dfb55a"/>
-              <path d="M193 98 Q200 85 209 98Z" fill="#cc4763"/>
-              <path d="M181 147 Q197 137 216 147 L226 207 Q201 221 171 207Z" fill="#58acd0"/>
-              <path d="M174 155 Q154 174 149 196" fill="none" stroke="#efcfad" stroke-width="9" stroke-linecap="round"/>
-              <circle cx="148" cy="198" r="6" fill="#efcfad"/>
-              <path d="M181 205 L206 205 L213 256 L194 256 L190 215 L182 256 L163 256Z" fill="#4e96b8"/>
-              <path d="M176 253 L193 253 L188 269 L168 269Z" fill="#435b72"/>
-              <path d="M194 253 L213 253 L220 269 L200 269Z" fill="#435b72"/>
-            </g>
-
-            <g class="liska-ozdoba">
-              <ellipse cx="454" cy="264" rx="63" ry="10" fill="#8bbbd0" opacity=".45"/>
-              <path d="M421 245 Q410 215 433 199 Q459 185 477 211 L499 238 Q492 267 460 269Z" fill="#c96f38"/>
-              <path d="M432 202 L424 172 L448 195Z" fill="#c96f38"/>
-              <path d="M475 205 L495 184 L487 216Z" fill="#c96f38"/>
-              <path d="M466 209 Q488 204 503 219 Q493 242 469 237Z" fill="#f5d8bd"/>
-              <circle cx="487" cy="218" r="3" fill="#17354d"/>
-              <circle cx="478" cy="217" r="3" fill="#17354d"/>
-              <path d="M422 248 Q407 261 393 256 Q420 278 445 265Z" fill="#c96f38"/>
-            </g>
-
-            <g class="ruza-ozdoba">
-              <path d="M369 194 Q353 226 360 268" fill="none" stroke="#397a57" stroke-width="5"/>
-              <path d="M360 243 Q341 236 338 249 Q351 258 362 250Z" fill="#65a67a"/>
-              <path d="M361 222 Q378 213 384 226 Q374 234 361 229Z" fill="#65a67a"/>
-              <g fill="#d84d68">
-                <circle cx="365" cy="188" r="12"/>
-                <circle cx="352" cy="192" r="8"/>
-                <circle cx="376" cy="192" r="9"/>
-                <circle cx="365" cy="200" r="8"/>
-              </g>
-              <circle cx="365" cy="192" r="5" fill="#ffd45e"/>
-            </g>
-
-            <g fill="#fff" opacity=".9">
-              <circle cx="55" cy="70" r="4"/><circle cx="105" cy="38" r="3"/>
-              <circle cx="555" cy="104" r="4"/><circle cx="594" cy="38" r="3"/>
-              <circle cx="467" cy="72" r="3"/><circle cx="86" cy="150" r="3"/>
-            </g>
-          </svg>
-          <div class="sneziace"></div>
+        <div class="uvodny-obrazok" aria-label="Malý princ pri vianočnom stromčeku">
+          <img src="img/Malý princ_hlavny.jpg" alt="Malý princ pri vianočnom stromčeku v knižnici">
         </div>
 
         <aside class="uvodny-panel">
@@ -157,19 +83,28 @@
     </main>
 
     <footer id="kontakt">
-      <a href="mailto:info@zimnysvet.sk">Kontakt</a>
+      <a id="registracia" href="mailto:info@zimnysvet.sk?subject=Registrácia">Registrácia</a>
       <a href="#ponuka">Otvaracie hodiny</a>
       <a id="konto" href="#konto">Moje konto</a>
     </footer>
 
     <script>
       const menuTlacidlo = document.querySelector(".menu-tlacidlo");
-      const navigacia = document.querySelector(".navigacia");
+      const hamburgerMenu = document.querySelector(".hamburger-menu");
 
       menuTlacidlo.addEventListener("click", () => {
         const otvorene = menuTlacidlo.getAttribute("aria-expanded") === "true";
         menuTlacidlo.setAttribute("aria-expanded", String(!otvorene));
-        navigacia.classList.toggle("otvorena", !otvorene);
+        menuTlacidlo.setAttribute("aria-label", otvorene ? "Otvoriť menu" : "Zavrieť menu");
+        hamburgerMenu.hidden = otvorene;
+      });
+
+      hamburgerMenu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          hamburgerMenu.hidden = true;
+          menuTlacidlo.setAttribute("aria-expanded", "false");
+          menuTlacidlo.setAttribute("aria-label", "Otvoriť menu");
+        }
       });
 
       document.querySelector(".vyhladavanie").addEventListener("submit", (event) => {
