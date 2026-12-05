@@ -417,6 +417,13 @@ main {
   border: 8px solid #0b2a49;
   outline: 1px solid #35617f;
   box-shadow: 0 8px 22px rgba(0, 8, 20, 0.32), 0 0 18px rgba(115, 199, 238, 0.12);
+  overflow: hidden;
+}
+
+.karta-obrazok img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .karta-modra {
