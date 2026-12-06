@@ -1018,7 +1018,7 @@ footer {
 
 .kniha-karta {
   display: grid;
-  grid-template-rows: 220px 1fr;
+  grid-template-rows: auto 1fr;
   min-height: 380px;
   overflow: hidden;
   background: #fff;
@@ -1031,15 +1031,15 @@ footer {
 }
 
 .kniha-obrazok {
-  min-height: 220px;
+  aspect-ratio: 2 / 3;
   background: #dceeff;
 }
 
 .kniha-obrazok img {
   width: 100%;
-  height: 220px;
+  height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .kniha-info {
@@ -1178,16 +1178,16 @@ footer {
 }
 
 .kniha-detail-obrazok {
-  min-height: 380px;
+  aspect-ratio: 2 / 3;
   border: 1px solid #9baabd;
   background: #dceeff;
 }
 
 .kniha-detail-obrazok img {
   width: 100%;
-  height: 380px;
+  height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .kniha-detail-info {
@@ -1677,12 +1677,12 @@ footer {
   }
 
   .kniha-karta {
-    grid-template-rows: 240px 1fr;
+    grid-template-rows: auto 1fr;
   }
 
   .kniha-obrazok,
   .kniha-obrazok img {
-    height: 240px;
+    height: auto;
   }
 
   .kniha-detail-main {
@@ -1700,8 +1700,7 @@ footer {
 
   .kniha-detail-obrazok,
   .kniha-detail-obrazok img {
-    min-height: 300px;
-    height: 300px;
+    height: auto;
   }
 
   .kniha-detail-info dl {
