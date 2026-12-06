@@ -903,6 +903,396 @@ footer {
   font-size: 14px;
 }
 
+.katalog-header {
+  grid-template-columns: 72px 1fr 42px;
+  background: #f7fbff;
+  border-color: #4a7da2;
+  box-shadow: none;
+}
+
+.katalog-header .logo {
+  width: 72px;
+  justify-self: start;
+}
+
+.katalog-header .logo-ikona,
+.katalog-pata .logo-ikona {
+  border-color: #9baabd;
+}
+
+.katalog-header .menu-tlacidlo {
+  justify-self: end;
+}
+
+.katalog-header .menu-tlacidlo span {
+  background: #183f62;
+}
+
+.katalog-header .hamburger-menu {
+  top: 100%;
+}
+
+.katalog-main {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto 36px;
+}
+
+.katalog-panel {
+  padding: clamp(24px, 4vw, 40px);
+  color: #183f62;
+  background: rgba(247, 251, 255, 0.96);
+  border: 1px solid #b5c4d1;
+  box-shadow: 0 12px 28px rgba(0, 8, 20, 0.14);
+}
+
+.katalog-panel h1 {
+  margin: 0 0 24px;
+  font-size: clamp(28px, 3vw, 34px);
+  text-transform: uppercase;
+}
+
+.katalog-filtre {
+  display: grid;
+  grid-template-columns: 2fr repeat(5, minmax(120px, 1fr));
+  align-items: end;
+  gap: 12px;
+  padding: 18px;
+  background: #edf7fc;
+  border: 1px solid #b5c4d1;
+}
+
+.katalog-filtre label {
+  display: grid;
+  gap: 6px;
+  color: #183f62;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.katalog-filtre input,
+.katalog-filtre select {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #9aaebd;
+  border-radius: 2px;
+  padding: 0 10px;
+  background: #fff;
+  color: #183f62;
+}
+
+.katalog-reset {
+  height: 40px;
+  grid-column: 1 / -1;
+  justify-self: end;
+  border: 1px solid #225b84;
+  border-radius: 2px;
+  padding: 0 14px;
+  background: transparent;
+  color: #225b84;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.katalog-reset:hover,
+.katalog-reset:focus-visible {
+  background: #225b84;
+  color: #fff;
+}
+
+.katalog-vysledky {
+  margin-top: 24px;
+}
+
+.katalog-vysledky > p {
+  margin: 0 0 14px;
+  color: #183f62;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.katalog-karty {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.kniha-karta {
+  display: grid;
+  grid-template-rows: 220px 1fr;
+  min-height: 380px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #b5c4d1;
+  box-shadow: 0 8px 18px rgba(24, 63, 98, 0.12);
+}
+
+.kniha-karta[hidden] {
+  display: none;
+}
+
+.kniha-obrazok {
+  min-height: 220px;
+  background: #dceeff;
+}
+
+.kniha-obrazok img {
+  width: 100%;
+  height: 220px;
+  display: block;
+  object-fit: cover;
+}
+
+.kniha-info {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 16px;
+}
+
+.kniha-info h2 {
+  margin: 0;
+  min-height: 42px;
+  color: #183f62;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.kniha-info p {
+  margin: 0;
+  color: #557087;
+  font-size: 13px;
+}
+
+.kniha-info .kniha-autor {
+  color: #225b84;
+  font-weight: 700;
+}
+
+.kniha-status {
+  justify-self: start;
+  margin-top: 6px;
+  border-radius: 2px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kniha-status.dostupna {
+  background: #dcece4;
+  color: #227a62;
+}
+
+.kniha-status.poziciana {
+  background: #f1e0be;
+  color: #7a5a1a;
+}
+
+.katalog-pata {
+  min-height: 82px;
+  grid-template-columns: 72px 1fr;
+  gap: 24px;
+  padding: 10px max(24px, calc((100% - 1120px) / 2));
+  background: #f7fbff;
+  border-top: 1px solid #b5c4d1;
+  box-shadow: none;
+  text-align: left;
+}
+
+.katalog-pata .logo {
+  justify-self: start;
+}
+
+.katalog-pata address {
+  justify-self: end;
+  align-self: center;
+  color: #183f62;
+  font-size: 14px;
+  font-style: normal;
+  text-align: right;
+}
+
+.kniha-detail-link {
+  justify-self: start;
+  margin-top: 4px;
+  color: #225b84;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.kniha-detail-header {
+  grid-template-columns: 72px 1fr 42px;
+  background: #f7fbff;
+  border-color: #4a7da2;
+  box-shadow: none;
+}
+
+.kniha-detail-header .logo {
+  width: 72px;
+  justify-self: start;
+}
+
+.kniha-detail-header .logo-ikona,
+.kniha-detail-pata .logo-ikona {
+  border-color: #9baabd;
+}
+
+.kniha-detail-header .menu-tlacidlo {
+  justify-self: end;
+}
+
+.kniha-detail-header .menu-tlacidlo span {
+  background: #183f62;
+}
+
+.kniha-detail-header .hamburger-menu {
+  top: 100%;
+}
+
+.kniha-detail-main {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto 36px;
+}
+
+.kniha-detail-panel {
+  padding: clamp(24px, 4vw, 40px);
+  background: rgba(247, 251, 255, 0.96);
+  border: 1px solid #b5c4d1;
+  box-shadow: 0 12px 28px rgba(0, 8, 20, 0.14);
+}
+
+.kniha-spat {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #225b84;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.kniha-detail-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.kniha-detail-obrazok {
+  min-height: 380px;
+  border: 1px solid #9baabd;
+  background: #dceeff;
+}
+
+.kniha-detail-obrazok img {
+  width: 100%;
+  height: 380px;
+  display: block;
+  object-fit: cover;
+}
+
+.kniha-detail-info {
+  color: #183f62;
+}
+
+.kniha-detail-kategoria {
+  margin: 0 0 8px;
+  color: #225b84;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kniha-detail-info h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.05;
+}
+
+.kniha-detail-autor {
+  margin: 8px 0 20px;
+  color: #225b84;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.kniha-detail-info dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 0 0 24px;
+  padding: 18px;
+  background: #edf7fc;
+  border: 1px solid #d0dde7;
+}
+
+.kniha-detail-info dl div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.kniha-detail-info dt {
+  color: #557087;
+  font-size: 13px;
+}
+
+.kniha-detail-info dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.kniha-popis {
+  max-width: 680px;
+  margin: 0 0 24px;
+  line-height: 1.65;
+}
+
+.kniha-rezervovat {
+  min-height: 44px;
+  border: 0;
+  border-radius: 2px;
+  padding: 10px 18px;
+  background: #225b84;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kniha-rezervovat:hover,
+.kniha-rezervovat:focus-visible {
+  background: #183f62;
+}
+
+.rezervacia-pozicana {
+  background: #7a5a1a;
+}
+
+.kniha-detail-pata {
+  min-height: 82px;
+  grid-template-columns: 72px 1fr;
+  gap: 24px;
+  padding: 10px max(24px, calc((100% - 1120px) / 2));
+  background: #f7fbff;
+  border-top: 1px solid #b5c4d1;
+  box-shadow: none;
+  text-align: left;
+}
+
+.kniha-detail-pata .logo {
+  justify-self: start;
+}
+
+.kniha-detail-pata address {
+  justify-self: end;
+  align-self: center;
+  color: #183f62;
+  font-size: 14px;
+  font-style: normal;
+  text-align: right;
+}
+
 .hodiny-header {
   grid-template-columns: 72px 1fr 42px;
   background: #f7fbff;
@@ -1107,6 +1497,18 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .katalog-filtre {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .katalog-vyhladavanie {
+    grid-column: 1 / -1;
+  }
+
+  .katalog-karty {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .sekcia-karta {
     max-width: 420px;
     width: 100%;
@@ -1247,6 +1649,87 @@ footer {
   .kniznica-galeria-misija,
   .kniznica-galeria-ponuka {
     grid-template-columns: 1fr;
+  }
+
+  .katalog-main {
+    width: calc(100% - 24px);
+  }
+
+  .katalog-panel {
+    padding: 20px 12px;
+  }
+
+  .katalog-filtre {
+    grid-template-columns: 1fr;
+  }
+
+  .katalog-vyhladavanie,
+  .katalog-reset {
+    grid-column: auto;
+  }
+
+  .katalog-reset {
+    justify-self: stretch;
+  }
+
+  .katalog-karty {
+    grid-template-columns: 1fr;
+  }
+
+  .kniha-karta {
+    grid-template-rows: 240px 1fr;
+  }
+
+  .kniha-obrazok,
+  .kniha-obrazok img {
+    height: 240px;
+  }
+
+  .kniha-detail-main {
+    width: calc(100% - 24px);
+  }
+
+  .kniha-detail-panel {
+    padding: 20px 12px;
+  }
+
+  .kniha-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .kniha-detail-obrazok,
+  .kniha-detail-obrazok img {
+    min-height: 300px;
+    height: 300px;
+  }
+
+  .kniha-detail-info dl {
+    grid-template-columns: 1fr;
+  }
+
+  .kniha-detail-info dl div {
+    grid-template-columns: 100px 1fr;
+  }
+
+  .kniha-detail-pata {
+    grid-template-columns: 52px 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .kniha-detail-pata address {
+    font-size: 12px;
+  }
+
+  .katalog-pata {
+    grid-template-columns: 52px 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .katalog-pata address {
+    font-size: 12px;
   }
 
   footer {

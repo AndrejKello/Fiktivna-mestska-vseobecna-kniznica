@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183f62">
+    <title>Online katalóg - Mestská knižnica</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hlavicka katalog-header">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+
+      <button class="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="hamburger-menu" id="hamburger-menu" aria-label="Rozbaľovacia navigácia" hidden>
+        <a href="index.html">Hlavná stránka</a>
+        <a href="otvaracie-hodiny.html">Otváracie hodiny</a>
+        <a href="kontakt.html">Kontakt</a>
+      </nav>
+    </header>
+
+    <main class="katalog-main">
+      <section class="katalog-panel" aria-labelledby="katalog-nadpis">
+        <h1 id="katalog-nadpis">Online katalóg</h1>
+
+        <form class="katalog-filtre" id="katalog-filtre" role="search">
+          <label class="katalog-vyhladavanie" for="katalog-hladaj">
+            <span>Vyhľadať</span>
+            <input id="katalog-hladaj" type="search" placeholder="Názov knihy alebo autor">
+          </label>
+
+          <label>
+            <span>Autor</span>
+            <select id="filter-autor">
+              <option value="">Všetci autori</option>
+              <option>Antoine de Saint-Exupéry</option>
+              <option>A. A. Milne</option>
+              <option>Lucy Maud Montgomery</option>
+              <option>Jozef Pavlovič</option>
+              <option>Eva Šárfyová</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Kategória</span>
+            <select id="filter-kategoria">
+              <option value="">Všetky kategórie</option>
+              <option>Klasika</option>
+              <option>Detektívka</option>
+              <option>Deti</option>
+              <option>Poezia</option>
+              <option>Rozprávka</option>
+              <option>Dobrodružstvo</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Jazyk</span>
+            <select id="filter-jazyk">
+              <option value="">Všetky jazyky</option>
+              <option>Slovenčina</option>
+              <option>Angličtina</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Dostupnosť</span>
+            <select id="filter-dostupnost">
+              <option value="">Všetky tituly</option>
+              <option value="dostupna">Dostupné</option>
+              <option value="poziciana">Požičané</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Triedenie</span>
+            <select id="filter-triedenie">
+              <option value="nazov">Názov A-Z</option>
+              <option value="autor">Autor A-Z</option>
+              <option value="rok-novy">Najnovšie vydania</option>
+              <option value="rok-stary">Najstaršie vydania</option>
+            </select>
+          </label>
+
+          <button type="reset" class="katalog-reset">Vymazať filtre</button>
+        </form>
+
+        <div class="katalog-vysledky">
+          <p id="katalog-pocet" aria-live="polite">6 výsledkov</p>
+          <div class="katalog-karty" id="katalog-karty">
+            <article class="kniha-karta" data-nazov="Anna zo zeleného domu" data-autor="Lucy Maud Montgomery" data-kategoria="Klasika" data-jazyk="Slovenčina" data-dostupnost="dostupna" data-rok="1908">
+              <div class="kniha-obrazok"><img src="img/Anna zo zeleného domu_katalog.jpg" alt="Anna zo zeleného domu"></div>
+              <div class="kniha-info">
+                <h2>Anna zo zeleného domu</h2>
+                <p class="kniha-autor">Lucy Maud Montgomery</p>
+                <p>Klasika · 1908 · Slovenčina</p>
+                <span class="kniha-status dostupna">Dostupná</span>
+                <a class="kniha-detail-link" href="kniha-anna-zeleneho-domu.html">Zobraziť detail</a>
+              </div>
+            </article>
+
+            <article class="kniha-karta" data-nazov="Malý princ" data-autor="Antoine de Saint-Exupéry" data-kategoria="Rozprávka" data-jazyk="Slovenčina" data-dostupnost="dostupna" data-rok="1943">
+              <div class="kniha-obrazok"><img src="img/Malý princ_hlavny.jpg" alt="Malý princ"></div>
+              <div class="kniha-info">
+                <h2>Malý princ</h2>
+                <p class="kniha-autor">Antoine de Saint-Exupéry</p>
+                <p>Rozprávka · 1943 · Slovenčina</p>
+                <span class="kniha-status dostupna">Dostupná</span>
+                <a class="kniha-detail-link" href="kniha-maly-princ.html">Zobraziť detail</a>
+              </div>
+            </article>
+
+            <article class="kniha-karta" data-nazov="Macko Pú" data-autor="A. A. Milne" data-kategoria="Deti" data-jazyk="Angličtina" data-dostupnost="poziciana" data-rok="1926">
+              <div class="kniha-obrazok"><img src="img/Macko Pu_aktuality.jpg" alt="Macko Pú"></div>
+              <div class="kniha-info">
+                <h2>Macko Pú</h2>
+                <p class="kniha-autor">A. A. Milne</p>
+                <p>Deti · 1926 · Angličtina</p>
+                <span class="kniha-status poziciana">Požičaná</span>
+                <a class="kniha-detail-link" href="kniha-macko-pu.html">Zobraziť detail</a>
+              </div>
+            </article>
+
+            <article class="kniha-karta" data-nazov="Deduško Večerníček" data-autor="Jozef Pavlovič" data-kategoria="Dobrodružstvo" data-jazyk="Slovenčina" data-dostupnost="dostupna" data-rok="1968">
+              <div class="kniha-obrazok"><img src="img/deduško večerníček_dotaz.jpg" alt="Deduško Večerníček"></div>
+              <div class="kniha-info">
+                <h2>Deduško Večerníček</h2>
+                <p class="kniha-autor">Jozef Pavlovič</p>
+                <p>Dobrodružstvo · 1968 · Slovenčina</p>
+                <span class="kniha-status dostupna">Dostupná</span>
+                <a class="kniha-detail-link" href="kniha-dedusko-vecernicek.html">Zobraziť detail</a>
+              </div>
+            </article>
+
+            <article class="kniha-karta" data-nazov="Zima v knižnici" data-autor="Eva Šárfyová" data-kategoria="Detektívka" data-jazyk="Slovenčina" data-dostupnost="poziciana" data-rok="2021">
+              <div class="kniha-obrazok"><img src="img/o knižnici_interier.jpg" alt="Zima v knižnici"></div>
+              <div class="kniha-info">
+                <h2>Zima v knižnici</h2>
+                <p class="kniha-autor">Eva Šárfyová</p>
+                <p>Detektívka · 2021 · Slovenčina</p>
+                <span class="kniha-status poziciana">Požičaná</span>
+                <a class="kniha-detail-link" href="kniha-zima-v-kniznici.html">Zobraziť detail</a>
+              </div>
+            </article>
+
+            <article class="kniha-karta" data-nazov="Naše poslanie" data-autor="Eva Šárfyová" data-kategoria="Poezia" data-jazyk="Slovenčina" data-dostupnost="dostupna" data-rok="2019">
+              <div class="kniha-obrazok"><img src="img/o knižnici_detský kútik.jpg" alt="Naše poslanie"></div>
+              <div class="kniha-info">
+                <h2>Naše poslanie</h2>
+                <p class="kniha-autor">Eva Šárfyová</p>
+                <p>Poezia · 2019 · Slovenčina</p>
+                <span class="kniha-status dostupna">Dostupná</span>
+                <a class="kniha-detail-link" href="kniha-nase-poslanie.html">Zobraziť detail</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="katalog-pata">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+      <address>Šafárikové námestie 777, 911 01, Trenčín</address>
+    </footer>
+
+    <script>
+      const menuTlacidlo = document.querySelector(".menu-tlacidlo");
+      const hamburgerMenu = document.querySelector(".hamburger-menu");
+
+      menuTlacidlo.addEventListener("click", () => {
+        const otvorene = menuTlacidlo.getAttribute("aria-expanded") === "true";
+        menuTlacidlo.setAttribute("aria-expanded", String(!otvorene));
+        menuTlacidlo.setAttribute("aria-label", otvorene ? "Otvoriť menu" : "Zavrieť menu");
+        hamburgerMenu.hidden = otvorene;
+      });
+
+      hamburgerMenu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          hamburgerMenu.hidden = true;
+          menuTlacidlo.setAttribute("aria-expanded", "false");
+          menuTlacidlo.setAttribute("aria-label", "Otvoriť menu");
+        }
+      });
+
+      const vyhladavanie = document.querySelector("#katalog-hladaj");
+      const autor = document.querySelector("#filter-autor");
+      const kategoria = document.querySelector("#filter-kategoria");
+      const jazyk = document.querySelector("#filter-jazyk");
+      const dostupnost = document.querySelector("#filter-dostupnost");
+      const triedenie = document.querySelector("#filter-triedenie");
+      const kartyContainer = document.querySelector("#katalog-karty");
+      const karty = [...document.querySelectorAll(".kniha-karta")];
+      const pocet = document.querySelector("#katalog-pocet");
+      const formular = document.querySelector("#katalog-filtre");
+
+      function zoradKarty() {
+        const sposob = triedenie.value;
+        const zoradene = [...karty].sort((prva, druha) => {
+          if (sposob === "autor") return prva.dataset.autor.localeCompare(druha.dataset.autor, "sk");
+          if (sposob === "rok-novy") return Number(druha.dataset.rok) - Number(prva.dataset.rok);
+          if (sposob === "rok-stary") return Number(prva.dataset.rok) - Number(druha.dataset.rok);
+          return prva.dataset.nazov.localeCompare(druha.dataset.nazov, "sk");
+        });
+        zoradene.forEach((karta) => kartyContainer.append(karta));
+      }
+
+      function filtruj() {
+        const hladanyText = vyhladavanie.value.trim().toLocaleLowerCase("sk");
+        let viditelnych = 0;
+
+        karty.forEach((karta) => {
+          const zhodujeText = !hladanyText
+            || karta.dataset.nazov.toLocaleLowerCase("sk").includes(hladanyText)
+            || karta.dataset.autor.toLocaleLowerCase("sk").includes(hladanyText);
+          const zhodujeAutor = !autor.value || karta.dataset.autor === autor.value;
+          const zhodujeKategoria = !kategoria.value || karta.dataset.kategoria === kategoria.value;
+          const zhodujeJazyk = !jazyk.value || karta.dataset.jazyk === jazyk.value;
+          const zhodujeDostupnost = !dostupnost.value || karta.dataset.dostupnost === dostupnost.value;
+          const viditelna = zhodujeText && zhodujeAutor && zhodujeKategoria && zhodujeJazyk && zhodujeDostupnost;
+
+          karta.hidden = !viditelna;
+          if (viditelna) viditelnych++;
+        });
+
+        pocet.textContent = `${viditelnych} ${viditelnych === 1 ? "výsledok" : viditelnych < 5 ? "výsledky" : "výsledkov"}`;
+        zoradKarty();
+      }
+
+      formular.addEventListener("submit", (event) => event.preventDefault());
+      formular.addEventListener("input", filtruj);
+      formular.addEventListener("change", filtruj);
+      formular.addEventListener("reset", () => window.requestAnimationFrame(filtruj));
+      zoradKarty();
+    </script>
+  </body>
+</html>
