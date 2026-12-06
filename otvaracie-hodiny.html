@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183f62">
+    <title>Otváracie hodiny - Mestská knižnica</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hlavicka hodiny-header">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+
+      <button class="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="hamburger-menu" id="hamburger-menu" aria-label="Rozbaľovacia navigácia" hidden>
+        <a href="index.html">Hlavná stránka</a>
+        <a href="index.html#ponuka">Online katalóg</a>
+        <a href="kontakt.html">Kontakt</a>
+      </nav>
+    </header>
+
+    <main class="hodiny-main">
+      <section class="hodiny-panel" aria-labelledby="hodiny-nadpis">
+        <h1 id="hodiny-nadpis">Otváracie hodiny</h1>
+        <p class="hodiny-uvod">Tešíme sa na Vašu návštevu. Nižšie nájdete aktuálne otváracie hodiny knižnice.</p>
+
+        <table class="hodiny-tabulka">
+          <thead>
+            <tr>
+              <th scope="col">Deň</th>
+              <th scope="col">Otváracie hodiny</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Pondelok</th><td>7:00 - 19:00</td></tr>
+            <tr><th scope="row">Utorok</th><td>7:00 - 19:00</td></tr>
+            <tr><th scope="row">Streda</th><td>7:00 - 19:00</td></tr>
+            <tr><th scope="row">Štvrtok</th><td>7:00 - 19:00</td></tr>
+            <tr><th scope="row">Piatok</th><td>7:00 - 15:00</td></tr>
+            <tr><th scope="row">Sobota</th><td>8:00 - 15:00</td></tr>
+            <tr><th scope="row">Nedeľa</th><td>8:00 - 15:00</td></tr>
+          </tbody>
+        </table>
+
+        <p class="hodiny-poznamka">Počas sviatkov a pracovných dní sme otvorení podľa aktuálneho oznamu knižnice.</p>
+        <a class="hodiny-kontakt-odkaz" href="kontakt.html">Ako nás kontaktovať?</a>
+      </section>
+    </main>
+
+    <footer class="hodiny-pata">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+      <address>Šafárikové námestie 777, 911 01, Trenčín</address>
+    </footer>
+
+    <script>
+      const menuTlacidlo = document.querySelector(".menu-tlacidlo");
+      const hamburgerMenu = document.querySelector(".hamburger-menu");
+
+      menuTlacidlo.addEventListener("click", () => {
+        const otvorene = menuTlacidlo.getAttribute("aria-expanded") === "true";
+        menuTlacidlo.setAttribute("aria-expanded", String(!otvorene));
+        menuTlacidlo.setAttribute("aria-label", otvorene ? "Otvoriť menu" : "Zavrieť menu");
+        hamburgerMenu.hidden = otvorene;
+      });
+
+      hamburgerMenu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          hamburgerMenu.hidden = true;
+          menuTlacidlo.setAttribute("aria-expanded", "false");
+          menuTlacidlo.setAttribute("aria-label", "Otvoriť menu");
+        }
+      });
+    </script>
+  </body>
+</html>
