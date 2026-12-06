@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183f62">
+    <title>Kontakt - Mestská knižnica</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hlavicka kontakt-header">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+
+      <button class="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="hamburger-menu" id="hamburger-menu" aria-label="Rozbaľovacia navigácia" hidden>
+        <a href="index.html">Hlavná stránka</a>
+        <a href="#">Otváracie hodiny</a>
+        <a href="#">Knižničný poriadok</a>
+      </nav>
+    </header>
+
+    <main class="kontakt-main">
+      <section class="kontakt-panel" aria-labelledby="kontakt-nadpis">
+        <h1 id="kontakt-nadpis">Kontakty</h1>
+        <p class="kontakt-uvod">
+          Ak potrebujete poradiť, vybaviť požiadavku alebo podať dotaz,
+          neváhajte sa s nami spojiť telefonicky alebo e-mailom. Sme tu
+          pre Vás od 7:00 do 19:00 cez pracovné dni. Počas víkendov,
+          sviatkov a prázdnin od 8:00 do 15:00.
+        </p>
+
+        <div class="kontakt-udaje">
+          <section class="kontakt-udaj" aria-labelledby="telefon-nadpis">
+            <h2 id="telefon-nadpis">Telefonicky</h2>
+            <div class="kontakt-detail">
+              <span class="kontakt-ikona" aria-hidden="true">☎</span>
+              <div>
+                <a href="tel:+421947559785">+421 0947 559 785</a>
+                <a href="tel:0474577798">047 / 457 77 98</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="kontakt-udaj" aria-labelledby="email-nadpis">
+            <h2 id="email-nadpis">E-mail</h2>
+            <div class="kontakt-detail">
+              <span class="kontakt-ikona" aria-hidden="true">✉</span>
+              <a href="mailto:dotazy.mk@gmail.com">dotazy.mk@gmail.com</a>
+            </div>
+          </section>
+
+          <section class="kontakt-udaj kontakt-adresa" aria-labelledby="adresa-nadpis">
+            <h2 id="adresa-nadpis">Adresa</h2>
+            <div class="kontakt-detail">
+              <span class="kontakt-ikona" aria-hidden="true">⌂</span>
+              <address>Šafárikové námestie 777, 911 01, Trenčín</address>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="kontakt-pata">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+      <span>Online katalóg</span>
+    </footer>
+
+    <script>
+      const menuTlacidlo = document.querySelector(".menu-tlacidlo");
+      const hamburgerMenu = document.querySelector(".hamburger-menu");
+
+      menuTlacidlo.addEventListener("click", () => {
+        const otvorene = menuTlacidlo.getAttribute("aria-expanded") === "true";
+        menuTlacidlo.setAttribute("aria-expanded", String(!otvorene));
+        menuTlacidlo.setAttribute("aria-label", otvorene ? "Otvoriť menu" : "Zavrieť menu");
+        hamburgerMenu.hidden = otvorene;
+      });
+
+      hamburgerMenu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          hamburgerMenu.hidden = true;
+          menuTlacidlo.setAttribute("aria-expanded", "false");
+          menuTlacidlo.setAttribute("aria-label", "Otvoriť menu");
+        }
+      });
+    </script>
+  </body>
+</html>
