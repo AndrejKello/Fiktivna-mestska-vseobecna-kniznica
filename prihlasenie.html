@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prihlásenie - Mestská knižnica</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hlavicka login-header">
+      <a class="logo" href="index.html" aria-label="Domov">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+
+      <h1>Prihlásenie</h1>
+
+      <button class="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="hamburger-menu" id="hamburger-menu" aria-label="Rozbaľovacia navigácia" hidden>
+        <a href="index.html">Hlavná stránka</a>
+        <a href="registracia.html">Registrácia</a>
+        <a href="#">Online katalóg</a>
+        <a href="#">Kontakt</a>
+      </nav>
+    </header>
+
+    <main class="login-main">
+      <form class="login-panel" aria-label="Prihlásenie používateľa">
+        <div class="login-riadok">
+          <label for="meno">Meno</label>
+          <input id="meno" name="meno" type="text" autocomplete="given-name" required minlength="3" maxlength="20">
+          <span class="login-blesk" aria-hidden="true">★</span>
+        </div>
+
+        <div class="login-riadok">
+          <label for="priezvisko">Priezvisko</label>
+          <input id="priezvisko" name="priezvisko" type="text" autocomplete="family-name" required maxlength="50">
+          <span class="login-blesk" aria-hidden="true">★</span>
+        </div>
+
+        <div class="login-riadok">
+          <label for="kontakt">Kontakt</label>
+          <input
+            id="kontakt"
+            name="kontakt"
+            type="text"
+            autocomplete="email"
+            placeholder="0900123456 / meno@gmail.com"
+            required
+            pattern="[0-9]{10}|[A-Za-z0-9._%+-]+@(gmail\.com|outlook\.com)"
+            title="Zadajte 10-miestne telefónne číslo alebo email v tvare meno@gmail.com alebo meno@outlook.com."
+          >
+          <span class="login-blesk" aria-hidden="true">★</span>
+        </div>
+
+        <div class="login-akcie">
+          <button type="submit">Prihlásiť sa</button>
+          <span>Nemáte zriadený účet?</span>
+          <a href="registracia.html">Zaregistrujte sa</a>
+          <span class="login-blesk" aria-hidden="true">★</span>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      const menuTlacidlo = document.querySelector(".menu-tlacidlo");
+      const hamburgerMenu = document.querySelector(".hamburger-menu");
+
+      menuTlacidlo.addEventListener("click", () => {
+        const otvorene = menuTlacidlo.getAttribute("aria-expanded") === "true";
+        menuTlacidlo.setAttribute("aria-expanded", String(!otvorene));
+        menuTlacidlo.setAttribute("aria-label", otvorene ? "Otvoriť menu" : "Zavrieť menu");
+        hamburgerMenu.hidden = otvorene;
+      });
+
+      const loginPanel = document.querySelector(".login-panel");
+      const kontakt = document.querySelector("#kontakt");
+
+      function skontrolujKontakt() {
+        const hodnota = kontakt.value.trim();
+        const telefon = /^\d{10}$/.test(hodnota);
+        const email = /^[A-Za-z0-9._%+-]+@(gmail\.com|outlook\.com)$/.test(hodnota);
+
+        if (hodnota === "") {
+          kontakt.setCustomValidity("Zadajte email alebo telefónne číslo.");
+        } else if (!telefon && !email) {
+          kontakt.setCustomValidity("Zadajte 10-miestne číslo alebo email na gmail.com alebo outlook.com.");
+        } else {
+          kontakt.setCustomValidity("");
+        }
+      }
+
+      kontakt.addEventListener("input", skontrolujKontakt);
+      skontrolujKontakt();
+
+      loginPanel.addEventListener("invalid", (event) => {
+        loginPanel.classList.add("zobrazit-chyby");
+        event.target.setAttribute("aria-invalid", "true");
+      }, true);
+
+      loginPanel.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (loginPanel.checkValidity()) {
+          window.location.href = "index.html";
+        }
+      });
+    </script>
+  </body>
+</html>

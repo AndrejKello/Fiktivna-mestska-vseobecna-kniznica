@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrácia - Mestská knižnica</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hlavicka login-header">
+      <a class="logo" href="index.html" aria-label="Domov">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+
+      <h1>Registrácia</h1>
+
+      <button class="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="hamburger-menu" id="hamburger-menu" aria-label="Rozbaľovacia navigácia" hidden>
+        <a href="index.html">Hlavná stránka</a>
+        <a href="#">Online katalóg</a>
+        <a href="#">Aktuality</a>
+        <a href="#">Podujatia</a>
+      </nav>
+    </header>
+
+    <main class="login-main">
+      <form class="login-panel registracia-panel" aria-label="Registračný formulár">
+        <div class="login-riadok">
+          <label for="meno">Meno</label>
+          <input id="meno" name="meno" type="text" autocomplete="given-name" required minlength="3" maxlength="20">
+          <span class="login-blesk" aria-hidden="true">★</span>
+        </div>
+
+        <div class="login-riadok">
+          <label for="priezvisko">Priezvisko</label>
+          <input id="priezvisko" name="priezvisko" type="text" autocomplete="family-name" required maxlength="50">
+          <span class="login-blesk" aria-hidden="true">★</span>
+        </div>
+
+        <div class="registracia-kontakty">
+          <div class="login-riadok">
+            <label for="telefon">Telefón</label>
+            <span class="kontakt-ikona" aria-hidden="true">☎</span>
+            <input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="000 000 000">
+          </div>
+          <div class="login-riadok">
+            <label for="email">Email</label>
+            <span class="kontakt-ikona" aria-hidden="true">✉</span>
+            <input id="email" name="email" type="email" autocomplete="email" pattern="[A-Za-z0-9._%+-]+@(gmail\.com|outlook\.com)" placeholder="meno@gmail.com">
+          </div>
+        </div>
+
+        <div class="registracia-adresa">
+          <button class="adresa-prepinac" type="button" aria-label="Zobraziť adresu" aria-expanded="false" aria-controls="adresa-policka">+</button>
+          <div class="adresa-policka" id="adresa-policka" hidden>
+            <div class="login-riadok">
+              <label for="ulica">Ulica</label>
+              <input id="ulica" name="ulica" type="text" autocomplete="street-address" maxlength="200">
+              <span class="login-blesk" aria-hidden="true">★</span>
+            </div>
+            <div class="login-riadok">
+              <label for="mesto">Mesto</label>
+              <input id="mesto" name="mesto" type="text" autocomplete="address-level2" maxlength="50">
+              <span class="login-blesk" aria-hidden="true">★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="login-akcie registracia-akcie">
+          <button type="submit">Uložiť</button>
+          <span>Máte zriadený účet?</span>
+          <a href="prihlasenie.html">Prihláste sa</a>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      const menuTlacidlo = document.querySelector(".menu-tlacidlo");
+      const hamburgerMenu = document.querySelector(".hamburger-menu");
+
+      menuTlacidlo.addEventListener("click", () => {
+        const otvorene = menuTlacidlo.getAttribute("aria-expanded") === "true";
+        menuTlacidlo.setAttribute("aria-expanded", String(!otvorene));
+        menuTlacidlo.setAttribute("aria-label", otvorene ? "Otvoriť menu" : "Zavrieť menu");
+        hamburgerMenu.hidden = otvorene;
+      });
+
+      const registraciaPanel = document.querySelector(".registracia-panel");
+      const telefon = document.querySelector("#telefon");
+      const email = document.querySelector("#email");
+      const adresaPrepinac = document.querySelector(".adresa-prepinac");
+      const adresaPolicka = document.querySelector("#adresa-policka");
+
+      function skontrolujKontakt() {
+        const telefonVyplneny = telefon.value.trim() !== "";
+        const emailVyplneny = email.value.trim() !== "";
+        telefon.setCustomValidity("");
+        email.setCustomValidity("");
+
+        if (!telefonVyplneny && !emailVyplneny) {
+          telefon.setCustomValidity("Zadajte telefónne číslo alebo email.");
+        } else if (telefonVyplneny && !/^\d{10}$/.test(telefon.value.trim())) {
+          telefon.setCustomValidity("Telefónne číslo musí obsahovať presne 10 číslic.");
+        } else if (emailVyplneny && !/^[A-Za-z0-9._%+-]+@(gmail\.com|outlook\.com)$/.test(email.value.trim())) {
+          email.setCustomValidity("Zadajte email v tvare meno@gmail.com alebo meno@outlook.com.");
+        }
+      }
+
+      telefon.addEventListener("input", skontrolujKontakt);
+      email.addEventListener("input", skontrolujKontakt);
+      skontrolujKontakt();
+
+      adresaPrepinac.addEventListener("click", () => {
+        const otvorene = adresaPrepinac.getAttribute("aria-expanded") === "true";
+        adresaPrepinac.setAttribute("aria-expanded", String(!otvorene));
+        adresaPrepinac.setAttribute("aria-label", otvorene ? "Zobraziť adresu" : "Skryť adresu");
+        adresaPrepinac.textContent = otvorene ? "+" : "−";
+        adresaPolicka.hidden = otvorene;
+      });
+
+      registraciaPanel.addEventListener("invalid", (event) => {
+        registraciaPanel.classList.add("zobrazit-chyby");
+        event.target.setAttribute("aria-invalid", "true");
+      }, true);
+
+      registraciaPanel.addEventListener("submit", (event) => {
+        event.preventDefault();
+      });
+    </script>
+  </body>
+</html>

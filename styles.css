@@ -66,6 +66,7 @@ body {
   background: linear-gradient(145deg, #17416a, #091e38);
   color: var(--modra);
   font-size: 34px;
+  object-fit: cover;
 }
 
 .vyhladavanie {
@@ -493,6 +494,199 @@ footer {
   box-shadow: 0 -8px 24px rgba(0, 8, 20, 0.28), 0 0 18px rgba(115, 199, 238, 0.08);
 }
 
+.login-header {
+  grid-template-columns: 72px 1fr 42px;
+  background: #f7fbff;
+  border-color: #4a7da2;
+  box-shadow: none;
+}
+
+.login-header .logo {
+  width: 64px;
+  height: 58px;
+  border: 1px solid #9baabd;
+  background: linear-gradient(145deg, #73c7ee 0 45%, #4a91b1 46%);
+}
+
+.login-header .logo-ikona {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #183f62;
+  font-size: 0;
+}
+
+.login-header .logo-ikona::before {
+  content: "";
+  width: 30px;
+  height: 20px;
+  background: #8ccdea;
+  clip-path: polygon(0 100%, 0 55%, 38% 20%, 62% 45%, 80% 25%, 100% 55%, 100% 100%);
+}
+
+.login-header h1 {
+  margin: 0;
+  text-align: center;
+  color: #183f62;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.login-header .menu-tlacidlo span {
+  background: #183f62;
+}
+
+.login-header .hamburger-menu {
+  top: 100%;
+}
+
+.login-main {
+  width: min(760px, calc(100% - 48px));
+  min-height: 520px;
+  margin: 36px auto;
+  display: grid;
+  place-items: center;
+}
+
+.login-panel {
+  width: 100%;
+  min-height: 390px;
+  display: grid;
+  align-content: center;
+  gap: 26px;
+  padding: 48px 72px;
+  background: rgba(247, 251, 255, 0.94);
+  border: 1px solid #b5c4d1;
+  box-shadow: 0 12px 28px rgba(0, 8, 20, 0.14);
+}
+
+.login-riadok {
+  display: grid;
+  grid-template-columns: 120px 1fr 24px;
+  align-items: center;
+  gap: 14px;
+  color: #183f62;
+}
+
+.login-riadok label {
+  padding: 8px 10px;
+  border: 1px solid #b6c4d1;
+  background: #fff;
+  text-align: center;
+  font-size: 14px;
+}
+
+.login-riadok input {
+  height: 38px;
+  min-width: 0;
+  border: 1px solid #9eabb8;
+  padding: 8px 10px;
+  background: #fff;
+  color: #183f62;
+}
+
+.login-riadok input:focus {
+  border-color: #225b84;
+  outline: 2px solid rgba(115, 199, 238, 0.35);
+}
+
+.login-panel.zobrazit-chyby .login-riadok input:invalid {
+  border: 2px solid #d83a52;
+  background: #fff7f8;
+}
+
+.login-blesk {
+  color: #183f62;
+  font-size: 18px;
+  text-align: center;
+}
+
+.login-akcie {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #183f62;
+  font-size: 14px;
+}
+
+.login-akcie button {
+  height: 38px;
+  min-width: 140px;
+  border: 1px solid #9eabb8;
+  background: #fff;
+  color: #183f62;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-akcie a {
+  color: #225b84;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.registracia-panel {
+  gap: 20px;
+}
+
+.registracia-kontakty {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.registracia-kontakty .login-riadok {
+  grid-template-columns: 24px minmax(0, 1fr);
+}
+
+.registracia-kontakty .login-riadok label {
+  grid-column: 1 / -1;
+}
+
+.kontakt-ikona {
+  color: #183f62;
+  font-size: 20px;
+  text-align: center;
+}
+
+.registracia-adresa {
+  display: grid;
+  gap: 14px;
+}
+
+.adresa-prepinac {
+  justify-self: start;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: #183f62;
+  cursor: pointer;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.adresa-prepinac:hover,
+.adresa-prepinac:focus-visible {
+  color: #225b84;
+}
+
+.adresa-policka {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.adresa-policka[hidden] {
+  display: none;
+}
+
+.registracia-akcie {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 1180px) {
   .hlavicka,
   main {
@@ -586,6 +780,36 @@ footer {
 
   .uvodny-panel {
     padding: 32px 24px;
+  }
+
+  .login-header h1 {
+    font-size: 20px;
+  }
+
+  .login-main {
+    width: calc(100% - 24px);
+  }
+
+  .login-panel {
+    padding: 32px 20px;
+  }
+
+  .login-riadok {
+    grid-template-columns: 1fr 24px;
+  }
+
+  .login-riadok label {
+    grid-column: 1 / -1;
+  }
+
+  .login-akcie {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .registracia-kontakty,
+  .adresa-policka {
+    grid-template-columns: 1fr;
   }
 
   footer {
