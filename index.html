@@ -186,6 +186,71 @@
           jazyk: "Slovenčina",
           dostupnost: "Dostupná",
           popis: "Prístup ku komunikácii, ktorý pomáha rozpoznávať potreby, vyjadrovať sa bez obviňovania a empaticky počúvať. Kniha predstavuje jeho princípy a využitie v každodenných vzťahoch."
+        },
+        {
+          nazov: "Zuzana Čaputová – Odvaha k ľudskosti",
+          autor: "Peter Bárdy",
+          tema: "Politika",
+          obrazok: "img/odvaha k ľudskosti_kniha.webp",
+          odkaz: "kniha-odvaha-k-ludskosti.html",
+          rok: "2024",
+          vydavatel: "Ringier Slovakia Media, s. r. o.",
+          vekovaSkupina: "Pre dospelých",
+          jazyk: "Slovenčina",
+          dostupnost: "Požičaná",
+          popis: "Portrét Zuzany Čaputovej približuje jej cestu do prezidentského úradu aj zákulisie slovenskej politiky. Autor čerpá z rozhovorov s jej spolupracovníkmi, blízkymi a odborníkmi."
+        },
+        {
+          nazov: "Vražda Jána a Martiny: Vyšetrovanie",
+          autor: "Laura Kellö Kalinská",
+          tema: "Kriminalistika",
+          obrazok: "img/vražda a vyšetrovanie_kniha.webp",
+          odkaz: "kniha-vrazda-jana-a-martiny.html",
+          rok: "2024",
+          vydavatel: "Ringier Slovakia Media, s. r. o.",
+          vekovaSkupina: "Pre dospelých",
+          jazyk: "Slovenčina",
+          dostupnost: "Požičaná",
+          popis: "Autorka skladá priebeh vyšetrovania vraždy Jána Kuciaka a Martiny Kušnírovej z dostupných faktov, dokumentov a rozhovorov. Mapuje jednotlivé vyšetrovacie kroky a vysvetľuje, ako vyšetrovatelia preverovali verzie prípadu."
+        },
+        {
+          nazov: "Matematika",
+          autor: "Ivan Teplička",
+          tema: "Učebnica",
+          obrazok: "img/matematika_kniha.webp",
+          odkaz: "kniha-matematika-teplicka.html",
+          rok: "2018",
+          vydavatel: "Enigma",
+          vekovaSkupina: "Pre študentov",
+          jazyk: "Slovenčina",
+          dostupnost: "Požičaná",
+          popis: "Učebnica na prípravu na maturitu a prijímacie skúšky na vysoké školy. Obsahuje teóriu, dôkazy, riešené príklady aj úlohy z piatich oblastí stredoškolskej matematiky."
+        },
+        {
+          nazov: "Moja prvá zbierka: Ezopove bájky",
+          autor: "Autor neuvedený",
+          tema: "Bájky",
+          obrazok: "img/bajky_kniha.webp",
+          odkaz: "kniha-ezopove-bajky.html",
+          rok: "2019",
+          vydavatel: "YoYo Books",
+          vekovaSkupina: "Pre deti",
+          jazyk: "Slovenčina",
+          dostupnost: "Požičaná",
+          popis: "Zbierka viac než 46 ilustrovaných rýmovaných príbehov, ktoré deťom približujú Ezopove bájky a ich ponaučenia."
+        },
+        {
+          nazov: "Môj Macík",
+          autor: "Mária Rázusová-Martáková",
+          tema: "Detská poézia",
+          obrazok: "img/moj macik_kniha.webp",
+          odkaz: "kniha-moj-macik.html",
+          rok: "2010",
+          vydavatel: "Eastone Books",
+          vekovaSkupina: "Pre deti",
+          jazyk: "Slovenčina",
+          dostupnost: "Požičaná",
+          popis: "Tradičné prvé veršíky o macíkovi od slovenskej spisovateľky Márie Rázusovej-Martákovej, ktoré poznajú celé generácie detí."
         }
       ];
 
@@ -213,6 +278,7 @@
             kniha.jazyk,
             kniha.dostupnost,
             kniha.dostupnost === "Dostupná" ? "Dostupné" : "",
+            kniha.dostupnost === "Požičaná" ? "Požičané" : "",
             kniha.popis
           ].filter(Boolean).join(" ");
           return normalizuj(udajeNaVyhladanie).includes(hladanyText);

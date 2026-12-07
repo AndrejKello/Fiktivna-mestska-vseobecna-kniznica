@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183f62">
+    <title>Vražda Jána a Martiny: Vyšetrovanie - Mestská knižnica</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hlavicka kniha-detail-header">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku"><img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice"></a>
+      <button class="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="hamburger-menu"><span></span><span></span><span></span></button>
+      <nav class="hamburger-menu" id="hamburger-menu" aria-label="Rozbaľovacia navigácia" hidden>
+        <a href="index.html">Hlavná stránka</a><a href="online-katalog.html">Online katalóg</a><a href="otvaracie-hodiny.html">Otváracie hodiny</a><a href="kontakt.html">Kontakt</a>
+      </nav>
+    </header>
+    <main class="kniha-detail-main">
+      <section class="kniha-detail-panel">
+        <a class="kniha-spat" href="online-katalog.html">← Späť do katalógu</a>
+        <div class="kniha-detail-grid">
+          <div class="kniha-detail-obrazok"><img src="img/vražda a vyšetrovanie_kniha.webp" alt="Vražda Jána a Martiny: Vyšetrovanie"></div>
+          <article class="kniha-detail-info">
+            <p class="kniha-detail-kategoria">Kriminalistika · Pre dospelých</p>
+            <h1>Vražda Jána a Martiny: Vyšetrovanie</h1>
+            <p class="kniha-detail-autor">Laura Kellö Kalinská</p>
+            <dl>
+              <div><dt>Vydavateľ</dt><dd>Ringier Slovakia Media, s. r. o.</dd></div>
+              <div><dt>Rok vydania</dt><dd>2024</dd></div>
+              <div><dt>Jazyk</dt><dd>Slovenčina</dd></div>
+              <div><dt>Dostupnosť</dt><dd><span class="kniha-status poziciana">Požičaná</span></dd></div>
+            </dl>
+            <p class="kniha-popis">Laura Kellö Kalinská mapuje vyšetrovanie vraždy Jána Kuciaka a Martiny Kušnírovej od prvých úkonov polície až po preverovanie jednotlivých vyšetrovacích verzií. Na základe dokumentov, rozhovorov a faktov približuje postup vyšetrovacieho tímu a vysvetľuje, ako vyšetrovatelia skladali obraz udalostí.</p>
+            <button class="kniha-rezervovat rezervacia-pozicana" type="button">Pridať do rezervácie</button>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="kniha-detail-pata">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku"><img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice"></a>
+      <address>Šafárikové námestie 777, 911 01, Trenčín</address>
+    </footer>
+    <script>
+      const menuTlacidlo = document.querySelector(".menu-tlacidlo");
+      const hamburgerMenu = document.querySelector(".hamburger-menu");
+      menuTlacidlo.addEventListener("click", () => {
+        const otvorene = menuTlacidlo.getAttribute("aria-expanded") === "true";
+        menuTlacidlo.setAttribute("aria-expanded", String(!otvorene));
+        menuTlacidlo.setAttribute("aria-label", otvorene ? "Otvoriť menu" : "Zavrieť menu");
+        hamburgerMenu.hidden = otvorene;
+      });
+    </script>
+  </body>
+</html>
