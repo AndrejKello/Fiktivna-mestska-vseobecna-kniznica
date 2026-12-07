@@ -1292,6 +1292,135 @@ footer {
   justify-self: end;
   align-self: center;
   color: #183f62;
+}
+
+.aktuality-header {
+  grid-template-columns: 72px 1fr 42px;
+  background: #f7fbff;
+  border-color: #4a7da2;
+  box-shadow: none;
+}
+
+.aktuality-header .logo {
+  width: 72px;
+  justify-self: start;
+}
+
+.aktuality-header .logo-ikona,
+.aktuality-pata .logo-ikona {
+  border-color: #9baabd;
+}
+
+.aktuality-header .menu-tlacidlo {
+  justify-self: end;
+  grid-column: 3;
+}
+
+.aktuality-header .menu-tlacidlo span {
+  background: #183f62;
+}
+
+.aktuality-header .hamburger-menu {
+  top: 100%;
+}
+
+.aktuality-main {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto 36px;
+}
+
+.aktuality-panel {
+  padding: clamp(24px, 4vw, 40px);
+  color: #183f62;
+  background: rgba(247, 251, 255, 0.96);
+  border: 1px solid #b5c4d1;
+  box-shadow: 0 12px 28px rgba(0, 8, 20, 0.14);
+}
+
+.aktuality-panel h1 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3vw, 34px);
+  text-transform: uppercase;
+}
+
+.aktuality-uvod {
+  margin: 0 0 28px;
+  color: #557087;
+  line-height: 1.6;
+}
+
+.aktuality-zoznam {
+  display: grid;
+  gap: 18px;
+}
+
+.aktualita {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  border: 1px solid #b5c4d1;
+  background: #fff;
+  overflow: hidden;
+}
+
+.aktualita > img {
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  object-fit: cover;
+}
+
+.aktualita-telo {
+  padding: 20px;
+}
+
+.aktualita-telo h2 {
+  margin: 8px 0 10px;
+  font-size: 22px;
+}
+
+.aktualita-telo p {
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.aktualita-telo a {
+  color: #225b84;
+  font-weight: 700;
+}
+
+.aktualita-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #557087;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aktualita-meta span {
+  color: #225b84;
+  text-transform: uppercase;
+}
+
+.aktuality-pata {
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 10px clamp(16px, 4vw, 48px);
+  background: #f7fbff;
+  color: #183f62;
+}
+
+.aktuality-pata .logo {
+  width: 72px;
+  justify-self: start;
+}
+
+.aktuality-pata address {
+  justify-self: end;
+  font-style: normal;
   font-size: 14px;
   font-style: normal;
   text-align: right;
@@ -1904,6 +2033,23 @@ footer {
 
   .katalog-panel {
     padding: 20px 12px;
+  }
+
+  .aktuality-main {
+    width: calc(100% - 24px);
+  }
+
+  .aktuality-panel {
+    padding: 20px 12px;
+  }
+
+  .aktualita {
+    grid-template-columns: 1fr;
+  }
+
+  .aktualita > img {
+    height: 180px;
+    min-height: 0;
   }
 
   .rezervacia-filtre {

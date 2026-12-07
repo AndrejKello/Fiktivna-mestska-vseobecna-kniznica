@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183f62">
+    <title>Aktuality - Mestská knižnica</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hlavicka aktuality-header">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+
+      <button class="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="hamburger-menu" id="hamburger-menu" aria-label="Rozbaľovacia navigácia" hidden>
+        <a href="index.html">Hlavná stránka</a>
+        <a href="online-katalog.html">Online katalóg</a>
+        <a href="rezervacia.html">Rezervácia</a>
+        <a href="otvaracie-hodiny.html">Otváracie hodiny</a>
+        <a href="kontakt.html">Kontakt</a>
+      </nav>
+    </header>
+
+    <main class="aktuality-main">
+      <section class="aktuality-panel" aria-labelledby="aktuality-nadpis">
+        <h1 id="aktuality-nadpis">Aktuality</h1>
+        <p class="aktuality-uvod">Novinky z knižnice, nadchádzajúce podujatia a tipy na kvalitné čítanie.</p>
+
+        <div class="aktuality-zoznam">
+          <article class="aktualita">
+            <img src="img/Malý princ_hlavny.jpg" alt="Vianočné čítanie">
+            <div class="aktualita-telo">
+              <p class="aktualita-meta"><span>Podujatie</span><time datetime="2026-12-14">14. 12. 2026</time></p>
+              <h2>Vianočné čítanie pre deti</h2>
+              <p>Naše populárne popoludnie s rozprávkami sa po upresnení termínu presúva na 14. december. Čakajú nás zábavné príbehy aj spoločné vyrábanie záložiek.</p>
+            </div>
+          </article>
+
+          <article class="aktualita">
+            <img src="img/Macko Pu_aktuality.jpg" alt="Nová knižná komnata">
+            <div class="aktualita-telo">
+              <p class="aktualita-meta"><span>Novinka</span><time datetime="2026-12-07">7. 12. 2026</time></p>
+              <h2>Nové tituly pre mladých čitateľov</h2>
+              <p>Do detského oddelenia pribudli dobrodružné romány, moderné rozprávky a knižky na precvičovanie prvého čítania.</p>
+            </div>
+          </article>
+
+          <article class="aktualita">
+            <img src="img/Anna zo zeleného domu_katalog.jpg" alt="Výber kníh na zimné dni">
+            <div class="aktualita-telo">
+              <p class="aktualita-meta"><span>Tip na čítanie</span><time datetime="2026-12-01">1. 12. 2026</time></p>
+              <h2>Knihy, ktoré zútulnia zimné večery</h2>
+              <p>Využite zimné dni na klasiku, rodinné príbehy a nové objavy. Výber titulov nájdete aj v našom online katalógu.</p>
+              <a href="online-katalog.html">Pozrieť katalóg</a>
+            </div>
+          </article>
+
+          <article class="aktualita">
+            <img src="img/o knižnici_recepcia.jpg" alt="Knižničná recepcia">
+            <div class="aktualita-telo">
+              <p class="aktualita-meta"><span>Info</span><time datetime="2026-12-05">5. 12. 2026</time></p>
+              <h2>Predĺžené otváracie hodiny</h2>
+              <p>Počas predvianočného týždňa bude knižnica pozamestnaneckých dni otvorená do 19:00. Aktuálne hodiny si môžete skontrolovať na samostatnej stránke.</p>
+              <a href="otvaracie-hodiny.html">Zobraziť otváracie hodiny</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="aktuality-pata">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+      <address>Šafárikové námestie 777, 911 01, Trenčín</address>
+    </footer>
+
+    <script>
+      const menuTlacidlo = document.querySelector(".menu-tlacidlo");
+      const hamburgerMenu = document.querySelector(".hamburger-menu");
+
+      menuTlacidlo.addEventListener("click", () => {
+        const otvorene = menuTlacidlo.getAttribute("aria-expanded") === "true";
+        menuTlacidlo.setAttribute("aria-expanded", String(!otvorene));
+        menuTlacidlo.setAttribute("aria-label", otvorene ? "Otvoriť menu" : "Zavrieť menu");
+        hamburgerMenu.hidden = otvorene;
+      });
+
+      hamburgerMenu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          hamburgerMenu.hidden = true;
+          menuTlacidlo.setAttribute("aria-expanded", "false");
+          menuTlacidlo.setAttribute("aria-label", "Otvoriť menu");
+        }
+      });
+    </script>
+  </body>
+</html>
