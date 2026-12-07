@@ -121,7 +121,72 @@
         { nazov: "2000 rád pre záhradkárov", autor: "Franz Böhmig a Stanislav Peleška", tema: "Pre seniórov", obrazok: "img/2000 rad pre zahradkarov_kniha.webp", odkaz: "kniha-macko-pu.html" },
         { nazov: "Aplikovaná ekonometria", autor: "Martin Labaj", tema: "Odborná literatúra", obrazok: "img/Aplikovaná ekonometria_kniha.webp", odkaz: "kniha-dedusko-vecernicek.html" },
         { nazov: "Transport Economics", autor: "Kenneth Button", tema: "Odborná literatúra", obrazok: "img/ekonomika dopravy_kniha.webp", odkaz: "kniha-zima-v-kniznici.html" },
-        { nazov: "Heated Rivarly", autor: "Rachel Reid", tema: "Pre mládež", obrazok: "img/heated rivarly_kniha.webp", odkaz: "kniha-nase-poslanie.html" }
+        { nazov: "Heated Rivarly", autor: "Rachel Reid", tema: "Pre mládež", obrazok: "img/heated rivarly_kniha.webp", odkaz: "kniha-nase-poslanie.html" },
+        {
+          nazov: "Poštárka",
+          autor: "Francesca Giannone",
+          tema: "Román",
+          obrazok: "img/poštárka_kniha.webp",
+          odkaz: "kniha-postarka.html",
+          rok: "2026",
+          vydavatel: "Slovenský spisovateľ",
+          vekovaSkupina: "Pre dospelých",
+          jazyk: "Slovenčina",
+          dostupnost: "Dostupná",
+          popis: "Salento, jún 1934. Anna sa stane prvou poštárkou v Lizzanelle a počas dvadsiatich rokov svojou prácou mení životy obyvateľov. Silný príbeh ženy, ktorá žila naplno a búrala predsudky."
+        },
+        {
+          nazov: "Drive: Memoáre",
+          autor: "Christian Horner",
+          tema: "Memoáre",
+          obrazok: "img/drive_kniha.webp",
+          odkaz: "kniha-drive-memoare.html",
+          rok: "2026",
+          vydavatel: "Lindeni",
+          vekovaSkupina: "Pre dospelých",
+          jazyk: "Slovenčina",
+          dostupnost: "Dostupná",
+          popis: "Autobiografia Christiana Hornera približuje jeho cestu od pretekárskych začiatkov k vedeniu Red Bull Racing. Venuje sa rozhodnutiam, rivalite a spolupráci, ktoré formovali tím vo Formule 1."
+        },
+        {
+          nazov: "Project Hail Mary",
+          autor: "Andy Weir",
+          tema: "Sci-fi",
+          obrazok: "img/project hail mary_kniha.webp",
+          odkaz: "kniha-project-hail-mary.html",
+          rok: "2022",
+          vydavatel: "Ballantine",
+          vekovaSkupina: "Pre mládež",
+          jazyk: "Angličtina",
+          dostupnost: "Dostupná",
+          popis: "Astronaut Ryland Grace sa prebúdza s amnéziou na vesmírnej misii, od ktorej závisí prežitie Zeme. Musí vyriešiť záhadu ohrozujúcu ľudstvo a zistiť, či je vo vesmíre naozaj sám."
+        },
+        {
+          nazov: "Škaredé slovo na \"K\"",
+          autor: "Piotr M. Majewski",
+          tema: "Dejiny",
+          obrazok: "img/škaredé slovo na k_kniha.webp",
+          odkaz: "kniha-skarede-slovo-na-k.html",
+          rok: "2026",
+          vydavatel: "Absynt",
+          vekovaSkupina: "Pre dospelých",
+          jazyk: "Slovenčina",
+          dostupnost: "Dostupná",
+          popis: "Historik skúma meniaci sa význam kolaborácie a hranice medzi prispôsobením, spoluprácou a zradou. Kniha porovnáva príklady z európskych dejín až po súčasnosť."
+        },
+        {
+          nazov: "Nenásilná komunikácia",
+          autor: "Marshall B. Rosenberg",
+          tema: "Psychológia",
+          obrazok: "img/nenasilna komunikácia_kniha.webp",
+          odkaz: "kniha-nenasilna-komunikacia.html",
+          rok: "2023",
+          vydavatel: "Aktuell",
+          vekovaSkupina: "Pre dospelých",
+          jazyk: "Slovenčina",
+          dostupnost: "Dostupná",
+          popis: "Prístup ku komunikácii, ktorý pomáha rozpoznávať potreby, vyjadrovať sa bez obviňovania a empaticky počúvať. Kniha predstavuje jeho princípy a využitie v každodenných vzťahoch."
+        }
       ];
 
       function normalizuj(text) {
@@ -138,12 +203,19 @@
         }
 
         const zhodne = knihy.filter((kniha) => {
-          const nazov = normalizuj(kniha.nazov);
-          const autor = normalizuj(kniha.autor);
-          const tema = normalizuj(kniha.tema);
-          return nazov.startsWith(hladanyText)
-            || autor.startsWith(hladanyText)
-            || tema.startsWith(hladanyText);
+          const udajeNaVyhladanie = [
+            kniha.nazov,
+            kniha.autor,
+            kniha.tema,
+            kniha.rok,
+            kniha.vydavatel,
+            kniha.vekovaSkupina,
+            kniha.jazyk,
+            kniha.dostupnost,
+            kniha.dostupnost === "Dostupná" ? "Dostupné" : "",
+            kniha.popis
+          ].filter(Boolean).join(" ");
+          return normalizuj(udajeNaVyhladanie).includes(hladanyText);
         }).slice(0, 6);
 
         vysledky.replaceChildren();
@@ -153,12 +225,22 @@
           const odkaz = document.createElement("a");
           const obrazok = document.createElement("img");
           const text = document.createElement("span");
+          const nazov = document.createElement("strong");
+          const popis = document.createElement("small");
 
           odkaz.href = kniha.odkaz;
           odkaz.setAttribute("role", "option");
           obrazok.src = kniha.obrazok;
           obrazok.alt = "";
-          text.innerHTML = `<strong>${kniha.nazov}</strong><small>${kniha.autor} · ${kniha.tema}</small>`;
+          nazov.textContent = kniha.nazov;
+          popis.textContent = [
+            kniha.autor,
+            kniha.tema,
+            kniha.vekovaSkupina,
+            kniha.rok,
+            kniha.dostupnost
+          ].filter(Boolean).join(" · ");
+          text.append(nazov, popis);
 
           odkaz.append(obrazok, text);
           polozka.append(odkaz);
