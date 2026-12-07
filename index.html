@@ -251,6 +251,71 @@
           jazyk: "Slovenčina",
           dostupnost: "Požičaná",
           popis: "Tradičné prvé veršíky o macíkovi od slovenskej spisovateľky Márie Rázusovej-Martákovej, ktoré poznajú celé generácie detí."
+        },
+        {
+          nazov: "Rozprávky o psíčkovi a mačičke",
+          autor: "Josef Čapek",
+          tema: "Rozprávka",
+          obrazok: "img/mačka a pes_kniha.webp",
+          odkaz: "kniha-psickovi-a-macicke.html",
+          rok: "2023",
+          vydavatel: "Eastone Books",
+          vekovaSkupina: "Pre deti",
+          jazyk: "Slovenčina",
+          dostupnost: "Nedostupná",
+          popis: "Obľúbené príbehy o psíčkovi a mačičke, ktorí spolu gazdujú v domčeku pod lesom a skúšajú robiť veci ako veľkí ľudia. Rozprávky napísal a nakreslil Josef Čapek."
+        },
+        {
+          nazov: "Štatistické metódy pre ekonómov a manažérov",
+          autor: "Ľubica Sipková, Viera Labudová a Viera Pacáková",
+          tema: "Štatistika",
+          obrazok: "img/štatistické metody pre manažerov_kniha.webp",
+          odkaz: "kniha-statisticke-metody.html",
+          rok: "2021",
+          vydavatel: "Wolters Kluwer",
+          vekovaSkupina: "Pre študentov",
+          jazyk: "Slovenčina",
+          dostupnost: "Nedostupná",
+          popis: "Vysokoškolská učebnica vysvetľuje štatistické metódy pomocou odbornej teórie, príkladov a ich riešení. Je určená študentom ekonómie a manažmentu aj ďalším záujemcom."
+        },
+        {
+          nazov: "Makroekonómia hospodárskych cyklov v uzavretej ekonomike",
+          autor: "Barbora Mazúrová, Ján Kollár, Mariana Považanová a Petra Medveďová",
+          tema: "Makroekonómia",
+          obrazok: "img/makroekonomia_kniha.webp",
+          odkaz: "kniha-makroekonomia-cyklov.html",
+          rok: "2022",
+          vydavatel: "Wolters Kluwer",
+          vekovaSkupina: "Pre študentov",
+          jazyk: "Slovenčina",
+          dostupnost: "Nedostupná",
+          popis: "Učebnica vysvetľuje hospodárske cykly pomocou modelov IS–LM a AD–AS. Analyzuje príčiny a priebeh cyklov, rovnováhu aj zmeny produkcie, nezamestnanosti, investícií, úrokov a cenovej hladiny."
+        },
+        {
+          nazov: "The Midnight Train",
+          autor: "Matt Haig",
+          tema: "Fantasy",
+          obrazok: "img/midnight train_kniha.webp",
+          odkaz: "kniha-midnight-train.html",
+          rok: "2026",
+          vydavatel: "Canongate Books",
+          vekovaSkupina: "Pre mládež",
+          jazyk: "Angličtina",
+          dostupnost: "Nedostupná",
+          popis: "Wilbur dostane možnosť vrátiť sa k okamihom, ktoré formovali jeho život, a znovu prežiť vzťah s Maggie. Magický príbeh o cestovaní časom a o tom, čo by sme zmenili, keby sme mohli."
+        },
+        {
+          nazov: "The Cat Who Saved the Library",
+          autor: "Sosuke Natsukawa",
+          tema: "Dobrodružstvo",
+          obrazok: "img/cat saved library_kniha.webp",
+          odkaz: "kniha-cat-who-saved-library.html",
+          rok: "2025",
+          vydavatel: "Pan Macmillan",
+          vekovaSkupina: "Pre mládež",
+          jazyk: "Angličtina",
+          dostupnost: "Nedostupná",
+          popis: "Nanami a hovoriaci kocúr Tiger pátrajú po knihách, ktoré miznú z miestnej knižnice. Dobrodružstvo z Japonska pripomína hodnotu kníh a odvahu myslieť samostatne."
         }
       ];
 
@@ -279,6 +344,7 @@
             kniha.dostupnost,
             kniha.dostupnost === "Dostupná" ? "Dostupné" : "",
             kniha.dostupnost === "Požičaná" ? "Požičané" : "",
+            kniha.dostupnost === "Nedostupná" ? "Nedostupné" : "",
             kniha.popis
           ].filter(Boolean).join(" ");
           return normalizuj(udajeNaVyhladanie).includes(hladanyText);
