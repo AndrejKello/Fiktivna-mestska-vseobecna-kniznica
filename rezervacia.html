@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183f62">
+    <title>Rezervácia - Mestská knižnica</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hlavicka katalog-header">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+      <button class="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="hamburger-menu" id="hamburger-menu" aria-label="Rozbaľovacia navigácia" hidden>
+        <a href="index.html">Hlavná stránka</a>
+        <a href="online-katalog.html">Online katalóg</a>
+        <a href="otvaracie-hodiny.html">Otváracie hodiny</a>
+        <a href="kontakt.html">Kontakt</a>
+      </nav>
+    </header>
+
+    <main class="katalog-main">
+      <section class="katalog-panel rezervacia-panel" aria-labelledby="rezervacia-nadpis">
+        <h1 id="rezervacia-nadpis">Rezervácia kníh</h1>
+        <p class="rezervacia-uvod">V katalógu si vyberte knihu a na jej stránke zvoľte možnosť podľa aktuálnej dostupnosti.</p>
+        <p class="rezervacia-upozornenie" role="note"><strong>Ukážková funkcia:</strong> potvrdenie rezervácie sa nikam neodošle ani neuloží. Knižnica nedostane Vaše údaje ani Vás nebude kontaktovať.</p>
+
+        <div class="rezervacia-kroky">
+          <article class="rezervacia-krok">
+            <h2>Kniha je dostupná</h2>
+            <p>Na detaile knihy kliknite na „Rezervovať knihu“. V skutočnom systéme by sa titul pripravil na osobné prevzatie.</p>
+          </article>
+          <article class="rezervacia-krok">
+            <h2>Kniha je požičaná</h2>
+            <p>Zvoľte „Pridať do poradovníka“. V skutočnom systéme by Vás knižnica informovala, keď bude kniha opäť k dispozícii.</p>
+          </article>
+          <article class="rezervacia-krok">
+            <h2>Kniha nie je dostupná</h2>
+            <p>Možnosť „Požiadať o dostupnosť“ ukazuje, ako by sa dal prejaviť záujem o titul. V tejto ukážke sa žiadosť neodosiela.</p>
+          </article>
+        </div>
+
+        <a class="tlacidlo" href="online-katalog.html">Prejsť do online katalógu</a>
+      </section>
+    </main>
+
+    <footer class="katalog-pata">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+      <address>Šafárikové námestie 777, 911 01, Trenčín</address>
+    </footer>
+
+    <script>
+      const menuTlacidlo = document.querySelector(".menu-tlacidlo");
+      const hamburgerMenu = document.querySelector(".hamburger-menu");
+
+      menuTlacidlo.addEventListener("click", () => {
+        const otvorene = menuTlacidlo.getAttribute("aria-expanded") === "true";
+        menuTlacidlo.setAttribute("aria-expanded", String(!otvorene));
+        menuTlacidlo.setAttribute("aria-label", otvorene ? "Otvoriť menu" : "Zavrieť menu");
+        hamburgerMenu.hidden = otvorene;
+      });
+
+      hamburgerMenu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          hamburgerMenu.hidden = true;
+          menuTlacidlo.setAttribute("aria-expanded", "false");
+          menuTlacidlo.setAttribute("aria-label", "Otvoriť menu");
+        }
+      });
+    </script>
+  </body>
+</html>

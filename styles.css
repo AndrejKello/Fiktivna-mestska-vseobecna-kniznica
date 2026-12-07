@@ -1017,6 +1017,48 @@ footer {
   text-transform: uppercase;
 }
 
+.rezervacia-uvod {
+  max-width: 760px;
+  margin: -8px 0 24px;
+  line-height: 1.6;
+}
+
+.rezervacia-upozornenie {
+  margin-bottom: 28px;
+  border-left: 4px solid #d09b35;
+  padding: 14px 18px;
+  background: #fff5dc;
+  color: #5c481e;
+  line-height: 1.5;
+}
+
+.rezervacia-kroky {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.rezervacia-krok {
+  border: 1px solid #b5c4d1;
+  padding: 20px;
+  background: #fff;
+}
+
+.rezervacia-krok h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.rezervacia-krok p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.rezervacia-panel .tlacidlo {
+  display: inline-block;
+  margin-top: 24px;
+}
+
 .katalog-filtre {
   display: grid;
   grid-template-columns: 2fr repeat(5, minmax(120px, 1fr));
@@ -1338,6 +1380,67 @@ footer {
 
 .rezervacia-pozicana {
   background: #7a5a1a;
+}
+
+.rezervacia-nedostupna {
+  background: #5c6e7c;
+}
+
+.rezervacia-nedostupna:hover,
+.rezervacia-nedostupna:focus-visible {
+  background: #405463;
+}
+
+.rezervacia-dialog {
+  width: min(440px, calc(100% - 32px));
+  border: 1px solid #b5c4d1;
+  border-radius: 3px;
+  padding: 28px;
+  color: #183f62;
+  box-shadow: 0 16px 40px rgba(0, 8, 20, 0.3);
+}
+
+.rezervacia-dialog::backdrop {
+  background: rgba(0, 8, 20, 0.58);
+}
+
+.rezervacia-dialog h2 {
+  margin: 0 0 12px;
+}
+
+.rezervacia-dialog p {
+  margin: 0 0 24px;
+  line-height: 1.55;
+}
+
+.rezervacia-dialog form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.rezervacia-dialog form button {
+  min-height: 40px;
+  border: 1px solid #225b84;
+  border-radius: 2px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rezervacia-zrusit {
+  background: #fff;
+  color: #183f62;
+}
+
+.rezervacia-potvrdit {
+  background: #225b84;
+  color: #fff;
+}
+
+.rezervacia-potvrdit:hover,
+.rezervacia-potvrdit:focus-visible {
+  background: #183f62;
 }
 
 .kniha-detail-pata {
