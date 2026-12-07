@@ -17,8 +17,9 @@
 
       <form class="vyhladavanie" role="search">
         <label class="skryty-nadpis" for="hladaj">Vyhľadávať</label>
-        <input id="hladaj" type="search" placeholder="Vyhľadať knihu, autora alebo téma...">
+        <input id="hladaj" type="search" placeholder="Vyhľadať knihu, autora alebo téma..." aria-autocomplete="list" aria-controls="hladavanie-vysledky" autocomplete="off">
         <button type="submit" aria-label="Vyhľadať">⌕</button>
+        <ul id="hladavanie-vysledky" class="hladavanie-vysledky" role="listbox" hidden></ul>
       </form>
 
       <nav class="navigacia" aria-label="Hlavná navigácia">
@@ -111,8 +112,85 @@
         }
       });
 
-      document.querySelector(".vyhladavanie").addEventListener("submit", (event) => {
+      const vyhladavanie = document.querySelector(".vyhladavanie");
+      const vyhladavaciInput = document.querySelector("#hladaj");
+      const vysledky = document.querySelector("#hladavanie-vysledky");
+      const knihy = [
+        { nazov: "Anna zo zeleného domu", autor: "Lucy Maud Montgomery", tema: "Klasika", obrazok: "img/anna zo zeleného domu_kniha.webp", odkaz: "kniha-anna-zeleneho-domu.html" },
+        { nazov: "Malý princ", autor: "Antoine de Saint-Exupéry", tema: "Rozprávka", obrazok: "img/malý princ_kniha.webp", odkaz: "kniha-maly-princ.html" },
+        { nazov: "2000 rád pre záhradkárov", autor: "Franz Böhmig a Stanislav Peleška", tema: "Pre seniórov", obrazok: "img/2000 rad pre zahradkarov_kniha.webp", odkaz: "kniha-macko-pu.html" },
+        { nazov: "Aplikovaná ekonometria", autor: "Martin Labaj", tema: "Odborná literatúra", obrazok: "img/Aplikovaná ekonometria_kniha.webp", odkaz: "kniha-dedusko-vecernicek.html" },
+        { nazov: "Transport Economics", autor: "Kenneth Button", tema: "Odborná literatúra", obrazok: "img/ekonomika dopravy_kniha.webp", odkaz: "kniha-zima-v-kniznici.html" },
+        { nazov: "Heated Rivarly", autor: "Rachel Reid", tema: "Pre mládež", obrazok: "img/heated rivarly_kniha.webp", odkaz: "kniha-nase-poslanie.html" }
+      ];
+
+      function normalizuj(text) {
+        return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("sk");
+      }
+
+      function zobrazVysledky() {
+        const hladanyText = normalizuj(vyhladavaciInput.value.trim());
+
+        if (!hladanyText) {
+          vysledky.hidden = true;
+          vysledky.replaceChildren();
+          return;
+        }
+
+        const zhodne = knihy.filter((kniha) => {
+          const nazov = normalizuj(kniha.nazov);
+          const autor = normalizuj(kniha.autor);
+          const tema = normalizuj(kniha.tema);
+          return nazov.startsWith(hladanyText)
+            || autor.startsWith(hladanyText)
+            || tema.startsWith(hladanyText);
+        }).slice(0, 6);
+
+        vysledky.replaceChildren();
+
+        zhodne.forEach((kniha) => {
+          const polozka = document.createElement("li");
+          const odkaz = document.createElement("a");
+          const obrazok = document.createElement("img");
+          const text = document.createElement("span");
+
+          odkaz.href = kniha.odkaz;
+          odkaz.setAttribute("role", "option");
+          obrazok.src = kniha.obrazok;
+          obrazok.alt = "";
+          text.innerHTML = `<strong>${kniha.nazov}</strong><small>${kniha.autor} · ${kniha.tema}</small>`;
+
+          odkaz.append(obrazok, text);
+          polozka.append(odkaz);
+          vysledky.append(polozka);
+        });
+
+        if (!zhodne.length) {
+          const polozka = document.createElement("li");
+          polozka.className = "hladavanie-prazdne";
+          polozka.textContent = "Nenašla sa žiadna kniha";
+          vysledky.append(polozka);
+        }
+
+        vysledky.hidden = false;
+      }
+
+      vyhladavaciInput.addEventListener("input", zobrazVysledky);
+      vyhladavaciInput.addEventListener("focus", zobrazVysledky);
+      vyhladavaciInput.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") vysledky.hidden = true;
+      });
+
+      vyhladavanie.addEventListener("submit", (event) => {
         event.preventDefault();
+        const prvyVysledok = vysledky.querySelector("a");
+        if (prvyVysledok && !vysledky.hidden) {
+          window.location.href = prvyVysledok.href;
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!vyhladavanie.contains(event.target)) vysledky.hidden = true;
       });
     </script>
   </body>
