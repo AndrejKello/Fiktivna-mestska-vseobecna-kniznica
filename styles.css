@@ -1032,31 +1032,104 @@ footer {
   line-height: 1.5;
 }
 
-.rezervacia-kroky {
+.rezervacia-filtre {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
-.rezervacia-krok {
+.rezervacia-filtre label {
+  display: grid;
+  gap: 6px;
+  color: #183f62;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rezervacia-filtre input,
+.rezervacia-filtre select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #9eabb8;
+  padding: 8px 10px;
+  background: #fff;
+  color: #183f62;
+  font: inherit;
+}
+
+.rezervacia-pocet {
+  margin: 0 0 14px;
+  color: #557087;
+  font-size: 14px;
+}
+
+.rezervacia-knihy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.rezervacia-kniha {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
   border: 1px solid #b5c4d1;
   padding: 20px;
   background: #fff;
 }
 
-.rezervacia-krok h2 {
-  margin: 0 0 10px;
-  font-size: 19px;
+.rezervacia-kniha[hidden] {
+  display: none;
 }
 
-.rezervacia-krok p {
+.rezervacia-kniha h2 {
   margin: 0;
-  line-height: 1.55;
+  font-size: 18px;
 }
 
-.rezervacia-panel .tlacidlo {
+.rezervacia-kniha .kniha-autor {
+  margin: 0;
+}
+
+.rezervacia-kniha .kniha-status {
+  margin-top: 0;
+}
+
+.rezervacia-kniha-akcie {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.rezervacia-kniha .kniha-rezervovat {
+  width: 100%;
+}
+
+.rezervacia-kniha-akcie .kniha-detail-link {
+  margin-top: 0;
+}
+
+.rezervacia-kniha-akcie .rezervacia-nedostupna {
+  background: #5c6e7c;
+}
+
+.rezervacia-kniha-akcie .rezervacia-nedostupna:hover,
+.rezervacia-kniha-akcie .rezervacia-nedostupna:focus-visible {
+  background: #405463;
+}
+
+.rezervacia-panel > .tlacidlo {
   display: inline-block;
   margin-top: 24px;
+}
+
+.rezervacia-kniha p {
+  margin: 0;
+  line-height: 1.55;
 }
 
 .katalog-filtre {
@@ -1831,6 +1904,10 @@ footer {
 
   .katalog-panel {
     padding: 20px 12px;
+  }
+
+  .rezervacia-filtre {
+    grid-template-columns: 1fr;
   }
 
   .katalog-filtre {

@@ -29,25 +29,157 @@
     <main class="katalog-main">
       <section class="katalog-panel rezervacia-panel" aria-labelledby="rezervacia-nadpis">
         <h1 id="rezervacia-nadpis">Rezervácia kníh</h1>
-        <p class="rezervacia-uvod">V katalógu si vyberte knihu a na jej stránke zvoľte možnosť podľa aktuálnej dostupnosti.</p>
+        <p class="rezervacia-uvod">Vyhľadajte titul a rezervujte ho priamo tu podľa jeho aktuálnej dostupnosti.</p>
         <p class="rezervacia-upozornenie" role="note"><strong>Ukážková funkcia:</strong> potvrdenie rezervácie sa nikam neodošle ani neuloží. Knižnica nedostane Vaše údaje ani Vás nebude kontaktovať.</p>
 
-        <div class="rezervacia-kroky">
-          <article class="rezervacia-krok">
-            <h2>Kniha je dostupná</h2>
-            <p>Na detaile knihy kliknite na „Rezervovať knihu“. V skutočnom systéme by sa titul pripravil na osobné prevzatie.</p>
+        <div class="rezervacia-filtre">
+          <label>
+            <span>Vyhľadať podľa názvu alebo autora</span>
+            <input id="rezervacia-hladaj" type="search" placeholder="Názov knihy alebo autor" autocomplete="off">
+          </label>
+          <label>
+            <span>Dostupnosť</span>
+            <select id="rezervacia-dostupnost">
+              <option value="">Všetky knihy</option>
+              <option value="dostupna">Dostupné</option>
+              <option value="poziciana">Požičané</option>
+              <option value="nedostupna">Nedostupné</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="rezervacia-pocet" class="rezervacia-pocet" aria-live="polite">21 titulov</p>
+        <p id="rezervacia-bez-vysledkov" class="rezervacia-pocet" hidden>Nenašli sa žiadne knihy.</p>
+        <div class="rezervacia-knihy">
+          <article class="rezervacia-kniha" data-nazov="Anna zo zeleného domu" data-autor="Lucy Maud Montgomery" data-dostupnost="dostupna">
+            <h2>Anna zo zeleného domu</h2>
+            <p class="kniha-autor">Lucy Maud Montgomery</p>
+            <span class="kniha-status dostupna">Dostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-anna-zeleneho-domu.html">Detail knihy</a><button class="kniha-rezervovat" type="button">Rezervovať</button></div>
           </article>
-          <article class="rezervacia-krok">
-            <h2>Kniha je požičaná</h2>
-            <p>Zvoľte „Pridať do poradovníka“. V skutočnom systéme by Vás knižnica informovala, keď bude kniha opäť k dispozícii.</p>
+          <article class="rezervacia-kniha" data-nazov="Malý princ" data-autor="Antoine de Saint-Exupéry" data-dostupnost="dostupna">
+            <h2>Malý princ</h2>
+            <p class="kniha-autor">Antoine de Saint-Exupéry</p>
+            <span class="kniha-status dostupna">Dostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-maly-princ.html">Detail knihy</a><button class="kniha-rezervovat" type="button">Rezervovať</button></div>
           </article>
-          <article class="rezervacia-krok">
-            <h2>Kniha nie je dostupná</h2>
-            <p>Možnosť „Požiadať o dostupnosť“ ukazuje, ako by sa dal prejaviť záujem o titul. V tejto ukážke sa žiadosť neodosiela.</p>
+          <article class="rezervacia-kniha" data-nazov="2000 rád pre záhradkárov" data-autor="Franz Böhmig a Stanislav Peleška" data-dostupnost="poziciana">
+            <h2>2000 rád pre záhradkárov</h2>
+            <p class="kniha-autor">Franz Böhmig a Stanislav Peleška</p>
+            <span class="kniha-status poziciana">Požičaná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-macko-pu.html">Detail knihy</a><button class="kniha-rezervovat rezervacia-pozicana" type="button">Pridať do poradovníka</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Aplikovaná ekonometria" data-autor="Martin Labaj" data-dostupnost="dostupna">
+            <h2>Aplikovaná ekonometria</h2>
+            <p class="kniha-autor">Martin Labaj</p>
+            <span class="kniha-status dostupna">Dostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-dedusko-vecernicek.html">Detail knihy</a><button class="kniha-rezervovat" type="button">Rezervovať</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Transport Economics" data-autor="Kenneth Button" data-dostupnost="nedostupna">
+            <h2>Transport Economics</h2>
+            <p class="kniha-autor">Kenneth Button</p>
+            <span class="kniha-status nedostupna">Nedostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-zima-v-kniznici.html">Detail knihy</a><button class="kniha-rezervovat rezervacia-nedostupna" type="button">Požiadať o dostupnosť</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Heated Rivarly" data-autor="Rachel Reid" data-dostupnost="dostupna">
+            <h2>Heated Rivarly</h2>
+            <p class="kniha-autor">Rachel Reid</p>
+            <span class="kniha-status dostupna">Dostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-nase-poslanie.html">Detail knihy</a><button class="kniha-rezervovat" type="button">Rezervovať</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Poštárka" data-autor="Francesca Giannone" data-dostupnost="dostupna">
+            <h2>Poštárka</h2>
+            <p class="kniha-autor">Francesca Giannone</p>
+            <span class="kniha-status dostupna">Dostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-postarka.html">Detail knihy</a><button class="kniha-rezervovat" type="button">Rezervovať</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Drive: Memoáre" data-autor="Christian Horner" data-dostupnost="dostupna">
+            <h2>Drive: Memoáre</h2>
+            <p class="kniha-autor">Christian Horner</p>
+            <span class="kniha-status dostupna">Dostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-drive-memoare.html">Detail knihy</a><button class="kniha-rezervovat" type="button">Rezervovať</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Project Hail Mary" data-autor="Andy Weir" data-dostupnost="dostupna">
+            <h2>Project Hail Mary</h2>
+            <p class="kniha-autor">Andy Weir</p>
+            <span class="kniha-status dostupna">Dostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-project-hail-mary.html">Detail knihy</a><button class="kniha-rezervovat" type="button">Rezervovať</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Škaredé slovo na &quot;K&quot;" data-autor="Piotr M. Majewski" data-dostupnost="dostupna">
+            <h2>Škaredé slovo na "K"</h2>
+            <p class="kniha-autor">Piotr M. Majewski</p>
+            <span class="kniha-status dostupna">Dostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-skarede-slovo-na-k.html">Detail knihy</a><button class="kniha-rezervovat" type="button">Rezervovať</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Nenásilná komunikácia" data-autor="Marshall B. Rosenberg" data-dostupnost="dostupna">
+            <h2>Nenásilná komunikácia</h2>
+            <p class="kniha-autor">Marshall B. Rosenberg</p>
+            <span class="kniha-status dostupna">Dostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-nenasilna-komunikacia.html">Detail knihy</a><button class="kniha-rezervovat" type="button">Rezervovať</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Zuzana Čaputová – Odvaha k ľudskosti" data-autor="Peter Bárdy" data-dostupnost="poziciana">
+            <h2>Zuzana Čaputová – Odvaha k ľudskosti</h2>
+            <p class="kniha-autor">Peter Bárdy</p>
+            <span class="kniha-status poziciana">Požičaná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-odvaha-k-ludskosti.html">Detail knihy</a><button class="kniha-rezervovat rezervacia-pozicana" type="button">Pridať do poradovníka</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Vražda Jána a Martiny: Vyšetrovanie" data-autor="Laura Kellö Kalinská" data-dostupnost="poziciana">
+            <h2>Vražda Jána a Martiny: Vyšetrovanie</h2>
+            <p class="kniha-autor">Laura Kellö Kalinská</p>
+            <span class="kniha-status poziciana">Požičaná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-vrazda-jana-a-martiny.html">Detail knihy</a><button class="kniha-rezervovat rezervacia-pozicana" type="button">Pridať do poradovníka</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Matematika" data-autor="Ivan Teplička" data-dostupnost="poziciana">
+            <h2>Matematika</h2>
+            <p class="kniha-autor">Ivan Teplička</p>
+            <span class="kniha-status poziciana">Požičaná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-matematika-teplicka.html">Detail knihy</a><button class="kniha-rezervovat rezervacia-pozicana" type="button">Pridať do poradovníka</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Moja prvá zbierka: Ezopove bájky" data-autor="Autor neuvedený" data-dostupnost="poziciana">
+            <h2>Moja prvá zbierka: Ezopove bájky</h2>
+            <p class="kniha-autor">Autor neuvedený</p>
+            <span class="kniha-status poziciana">Požičaná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-ezopove-bajky.html">Detail knihy</a><button class="kniha-rezervovat rezervacia-pozicana" type="button">Pridať do poradovníka</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Môj Macík" data-autor="Mária Rázusová-Martáková" data-dostupnost="poziciana">
+            <h2>Môj Macík</h2>
+            <p class="kniha-autor">Mária Rázusová-Martáková</p>
+            <span class="kniha-status poziciana">Požičaná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-moj-macik.html">Detail knihy</a><button class="kniha-rezervovat rezervacia-pozicana" type="button">Pridať do poradovníka</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Rozprávky o psíčkovi a mačičke" data-autor="Josef Čapek" data-dostupnost="nedostupna">
+            <h2>Rozprávky o psíčkovi a mačičke</h2>
+            <p class="kniha-autor">Josef Čapek</p>
+            <span class="kniha-status nedostupna">Nedostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-psickovi-a-macicke.html">Detail knihy</a><button class="kniha-rezervovat rezervacia-nedostupna" type="button">Požiadať o dostupnosť</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Štatistické metódy pre ekonómov a manažérov" data-autor="Ľubica Sipková, Viera Labudová a Viera Pacáková" data-dostupnost="nedostupna">
+            <h2>Štatistické metódy pre ekonómov a manažérov</h2>
+            <p class="kniha-autor">Ľubica Sipková, Viera Labudová a Viera Pacáková</p>
+            <span class="kniha-status nedostupna">Nedostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-statisticke-metody.html">Detail knihy</a><button class="kniha-rezervovat rezervacia-nedostupna" type="button">Požiadať o dostupnosť</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="Makroekonómia hospodárskych cyklov v uzavretej ekonomike" data-autor="Barbora Mazúrová, Ján Kollár, Mariana Považanová a Petra Medveďová" data-dostupnost="nedostupna">
+            <h2>Makroekonómia hospodárskych cyklov v uzavretej ekonomike</h2>
+            <p class="kniha-autor">Barbora Mazúrová, Ján Kollár, Mariana Považanová a Petra Medveďová</p>
+            <span class="kniha-status nedostupna">Nedostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-makroekonomia-cyklov.html">Detail knihy</a><button class="kniha-rezervovat rezervacia-nedostupna" type="button">Požiadať o dostupnosť</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="The Midnight Train" data-autor="Matt Haig" data-dostupnost="nedostupna">
+            <h2>The Midnight Train</h2>
+            <p class="kniha-autor">Matt Haig</p>
+            <span class="kniha-status nedostupna">Nedostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-midnight-train.html">Detail knihy</a><button class="kniha-rezervovat rezervacia-nedostupna" type="button">Požiadať o dostupnosť</button></div>
+          </article>
+          <article class="rezervacia-kniha" data-nazov="The Cat Who Saved the Library" data-autor="Sosuke Natsukawa" data-dostupnost="nedostupna">
+            <h2>The Cat Who Saved the Library</h2>
+            <p class="kniha-autor">Sosuke Natsukawa</p>
+            <span class="kniha-status nedostupna">Nedostupná</span>
+            <div class="rezervacia-kniha-akcie"><a class="kniha-detail-link" href="kniha-cat-who-saved-library.html">Detail knihy</a><button class="kniha-rezervovat rezervacia-nedostupna" type="button">Požiadať o dostupnosť</button></div>
           </article>
         </div>
 
-        <a class="tlacidlo" href="online-katalog.html">Prejsť do online katalógu</a>
+        <a class="tlacidlo" href="online-katalog.html">Otvoriť celý katalóg</a>
       </section>
     </main>
 
@@ -77,5 +209,6 @@
         }
       });
     </script>
+    <script src="rezervacia.js"></script>
   </body>
 </html>
