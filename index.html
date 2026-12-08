@@ -421,6 +421,19 @@
           jazyk: "Angličtina",
           dostupnost: "Požičaná",
           popis: "Esther Greenwood pracuje ako stážistka vo fashion magazíne v New Yorku v roku 1953 a čelí narastajúcej psychickej tieseň a nereálnosti sveta."
+        },
+        {
+          nazov: "Jed v šampanskom",
+          autor: "Agatha Christie",
+          tema: "Detektívka",
+          obrazok: "img/jed v pohari_kniha.webp",
+          odkaz: "kniha-jed-v-sampanskom.html",
+          rok: "2023",
+          vydavatel: "Slovenský spisovateľ",
+          vekovaSkupina: "Mládež a dospelí a seniori",
+          jazyk: "Slovenčina",
+          dostupnost: "Nedostupná",
+          popis: "V klasickej detektívke Jed v šampanskom z roku 1945, ktorá vychádza prvý raz v slovenskom preklade, Agatha Christie majstrovsky rozohrala psychologickú hru plnú žiarlivosti, klamstiev a intríg."
         }
       ];
 
@@ -438,7 +451,7 @@
         }
 
         const zhodne = knihy.filter((kniha) => {
-          const udajeNaVyhladanie = [
+          const zaciatkyHodnot = [
             kniha.nazov,
             kniha.autor,
             kniha.tema,
@@ -449,10 +462,11 @@
             kniha.dostupnost,
             kniha.dostupnost === "Dostupná" ? "Dostupné" : "",
             kniha.dostupnost === "Požičaná" ? "Požičané" : "",
-            kniha.dostupnost === "Nedostupná" ? "Nedostupné" : "",
-            kniha.popis
-          ].filter(Boolean).join(" ");
-          return normalizuj(udajeNaVyhladanie).includes(hladanyText);
+            kniha.dostupnost === "Nedostupná" ? "Nedostupné" : ""
+          ].filter(Boolean);
+          return zaciatkyHodnot.some((hodnota) =>
+            normalizuj(hodnota).startsWith(hladanyText)
+          );
         }).slice(0, 6);
 
         vysledky.replaceChildren();
