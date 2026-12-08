@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183f62">
+    <title>Nový dotaz - Mestská knižnica</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hlavicka katalog-header">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+      <button class="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="hamburger-menu" id="hamburger-menu" aria-label="Rozbaľovacia navigácia" hidden>
+        <a href="index.html">Hlavná stránka</a>
+        <a href="online-katalog.html">Online katalóg</a>
+        <a href="otvaracie-hodiny.html">Otváracie hodiny</a>
+        <a href="kontakt.html">Kontakt</a>
+      </nav>
+    </header>
+
+    <main class="katalog-main dotaz-main">
+      <section class="katalog-panel dotaz-panel" aria-labelledby="dotaz-nadpis">
+        <a class="dotaz-navrat" href="index.html">← Späť na hlavnú stránku</a>
+        <h1 id="dotaz-nadpis">Navrhnite knihu do knižnice</h1>
+        <p class="dotaz-uvod">Chýba vám v našom katalógu obľúbený titul? Pošlite nám svoj návrh a my sa naň pozrieme.</p>
+        <p class="dotaz-upozornenie" role="note"><strong>Ukážková funkcia:</strong> tento formulár je zatiaľ iba návrh. Zadané údaje sa neodošlú ani neuložia.</p>
+
+        <form class="dotaz-form" id="dotaz-form">
+          <p class="dotaz-povinne">Polia označené * sú povinné.</p>
+          <div class="dotaz-polia">
+            <label>
+              <span>Názov knihy *</span>
+              <input name="nazov" type="text" autocomplete="off" required>
+            </label>
+            <label>
+              <span>Autor alebo autorka *</span>
+              <input name="autor" type="text" autocomplete="off" required>
+            </label>
+            <label>
+              <span>Meno *</span>
+              <input name="meno" type="text" autocomplete="name" required>
+            </label>
+            <label>
+              <span>E-mail *</span>
+              <input name="email" type="email" autocomplete="email" required>
+            </label>
+            <label class="dotaz-sprava">
+              <span>Prečo by kniha mala byť v našej knižnici?</span>
+              <textarea name="sprava" rows="5"></textarea>
+            </label>
+            <label class="dotaz-sprava">
+              <span>Osobný dotaz alebo ďalšie informácie</span>
+              <textarea name="osobny-dotaz" rows="5" placeholder="Napíšte nám, čo by ste ešte chceli vedieť alebo doplniť."></textarea>
+            </label>
+          </div>
+          <button class="tlacidlo" type="submit">Odoslať dotaz</button>
+          <p class="dotaz-vysledok" id="dotaz-vysledok" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="katalog-pata">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+      <a href="kontakt.html">Kontakt</a>
+    </footer>
+
+    <script>
+      const menuTlacidlo = document.querySelector(".menu-tlacidlo");
+      const hamburgerMenu = document.querySelector(".hamburger-menu");
+
+      menuTlacidlo.addEventListener("click", () => {
+        const otvorene = menuTlacidlo.getAttribute("aria-expanded") === "true";
+        menuTlacidlo.setAttribute("aria-expanded", String(!otvorene));
+        menuTlacidlo.setAttribute("aria-label", otvorene ? "Otvoriť menu" : "Zavrieť menu");
+        hamburgerMenu.hidden = otvorene;
+      });
+
+      hamburgerMenu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          hamburgerMenu.hidden = true;
+          menuTlacidlo.setAttribute("aria-expanded", "false");
+          menuTlacidlo.setAttribute("aria-label", "Otvoriť menu");
+        }
+      });
+
+      document.querySelector("#dotaz-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.querySelector("#dotaz-vysledok").textContent =
+          "Ďakujeme za návrh. Toto je zatiaľ ukážka formulára, dotaz sa neodoslal.";
+      });
+    </script>
+  </body>
+</html>
