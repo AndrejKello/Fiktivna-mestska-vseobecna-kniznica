@@ -32,8 +32,35 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+body > .hlavicka,
+body > main,
+body > footer {
+  animation: page-enter 650ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+body > main {
+  animation-delay: 100ms;
+}
+
+body > footer {
+  animation-delay: 200ms;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .hlavicka {
   position: relative;
+  z-index: 20;
   max-width: 1120px;
   height: 86px;
   margin: 36px auto 18px;
@@ -2276,5 +2303,13 @@ footer {
     grid-template-columns: 1fr;
     gap: 12px;
     padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body > .hlavicka,
+  body > main,
+  body > footer {
+    animation: none;
   }
 }

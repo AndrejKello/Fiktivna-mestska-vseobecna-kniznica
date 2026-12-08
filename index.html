@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#183f62">
     <title>Mestská knižnica - Vianočné dobrodružstvo</title>
+    <link rel="preload" as="image" href="img/Malý princ_hlavny.jpg" fetchpriority="high">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <header class="hlavicka">
       <a class="logo" href="#index" aria-label="Domov">
-        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+        <img class="logo-ikona" src="img/LOGO.jpg" width="1408" height="768" fetchpriority="high" decoding="async" alt="Logo mestskej knižnice">
         <span>Mestská knižnica</span>
       </a>
 
@@ -47,7 +48,7 @@
     <main id="index">
       <section class="uvod" aria-labelledby="uvod-nadpis">
         <div class="uvodny-obrazok" aria-label="Malý princ pri vianočnom stromčeku">
-          <img src="img/Malý princ_hlavny.jpg" alt="Malý princ pri vianočnom stromčeku v knižnici">
+          <img src="img/Malý princ_hlavny.jpg" width="1408" height="768" fetchpriority="high" decoding="async" alt="Malý princ pri vianočnom stromčeku v knižnici">
         </div>
 
         <aside class="uvodny-panel">
@@ -61,7 +62,7 @@
       <section class="ponuka" id="ponuka" aria-label="Hlavné sekcie">
         <article class="sekcia-karta">
           <a class="karta-obrazok karta-modra" href="online-katalog.html" aria-label="Otvoriť online katalóg">
-            <img src="img/Anna zo zeleného domu_katalog.jpg" alt="Anna zo zeleného domu">
+            <img src="img/Anna zo zeleného domu_katalog.jpg" width="1408" height="768" loading="lazy" decoding="async" alt="Anna zo zeleného domu">
           </a>
           <h2>Online katalóg</h2>
           <p>Vyhľadajte a rezervujte knihy podľa názvu, autora alebo tém.</p>
@@ -70,7 +71,7 @@
 
         <article class="sekcia-karta" id="aktuality">
           <a class="karta-obrazok karta-svetla" href="aktuality.html" aria-label="Otvoriť aktuality">
-            <img src="img/Macko Pu_aktuality.jpg" alt="Macko Pú">
+            <img src="img/Macko Pu_aktuality.jpg" width="1376" height="768" loading="lazy" decoding="async" alt="Macko Pú">
           </a>
           <h2>Aktuality</h2>
           <p>Mestské novinky, podujatia a vianočné tipy na čítanie.</p>
@@ -79,7 +80,7 @@
 
         <article class="sekcia-karta">
           <a class="karta-obrazok karta-tmava" href="dotaz.html" aria-label="Otvoriť formulár na nový dotaz">
-            <img src="img/deduško večerníček_dotaz.jpg" alt="Deduško Večerníček">
+            <img src="img/deduško večerníček_dotaz.jpg" width="1408" height="768" loading="lazy" decoding="async" alt="Deduško Večerníček">
           </a>
           <h2>Možnosť dotazu</h2>
           <p>Chýba vám titul? Navrhnite ho knižnici prostredníctvom nového dotazu.</p>
@@ -89,7 +90,7 @@
     </main>
 
     <footer id="kontakt">
-      <a href="mailto:info@zimnysvet.sk">Kontakt</a>
+      <a href="kontakt.html">Kontakt</a>
       <a href="otvaracie-hodiny.html">Otváracie hodiny</a>
       <a href="aktuality.html">Aktuality</a>
     </footer>
@@ -483,6 +484,8 @@
           odkaz.setAttribute("role", "option");
           obrazok.src = kniha.obrazok;
           obrazok.alt = "";
+          obrazok.loading = "lazy";
+          obrazok.decoding = "async";
           nazov.textContent = kniha.nazov;
           popis.textContent = [
             kniha.autor,
