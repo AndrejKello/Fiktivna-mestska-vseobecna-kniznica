@@ -1335,8 +1335,14 @@ footer {
 }
 
 .kniha-obrazok {
+  display: block;
   aspect-ratio: 2 / 3;
   background: #dceeff;
+}
+
+.kniha-obrazok:focus-visible {
+  outline: 3px solid #183f62;
+  outline-offset: -3px;
 }
 
 .kniha-obrazok img {
@@ -2248,9 +2254,32 @@ footer {
     grid-template-rows: auto 1fr;
   }
 
-  .kniha-obrazok,
+  .kniha-obrazok {
+    height: clamp(180px, 65vw, 260px);
+    aspect-ratio: auto;
+  }
+
   .kniha-obrazok img {
-    height: auto;
+    height: 100%;
+  }
+
+  .kniha-info .kniha-detail-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 4px;
+    background: #225b84;
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .kniha-info .kniha-detail-link:hover,
+  .kniha-info .kniha-detail-link:focus-visible {
+    background: #183f62;
+    color: #fff;
   }
 
   .kniha-detail-main {

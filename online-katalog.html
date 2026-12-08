@@ -455,6 +455,18 @@
       const pocet = document.querySelector("#katalog-pocet");
       const formular = document.querySelector("#katalog-filtre");
 
+      karty.forEach((karta) => {
+        const obalka = karta.querySelector(".kniha-obrazok");
+        const detailLink = karta.querySelector(".kniha-detail-link");
+        const obalkaLink = document.createElement("a");
+
+        obalkaLink.className = obalka.className;
+        obalkaLink.href = detailLink.href;
+        obalkaLink.setAttribute("aria-label", `Zobraziť detail: ${karta.dataset.nazov}`);
+        obalkaLink.append(...obalka.childNodes);
+        obalka.replaceWith(obalkaLink);
+      });
+
       function normalizuj(text) {
         return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("sk");
       }
