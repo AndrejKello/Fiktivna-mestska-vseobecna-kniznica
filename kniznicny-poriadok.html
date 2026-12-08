@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183f62">
+    <title>Knižničný poriadok - Mestská knižnica</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hlavicka hodiny-header">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+
+      <button class="menu-tlacidlo" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="hamburger-menu" id="hamburger-menu" aria-label="Rozbaľovacia navigácia" hidden>
+        <a href="index.html">Hlavná stránka</a>
+        <a href="o-kniznici.html">O knižnici</a>
+        <a href="otvaracie-hodiny.html">Otváracie hodiny</a>
+        <a href="online-katalog.html">Online katalóg</a>
+      </nav>
+    </header>
+
+    <main class="hodiny-main">
+      <article class="hodiny-panel poriadok-panel" aria-labelledby="poriadok-nadpis">
+        <h1 id="poriadok-nadpis">Knižničný poriadok</h1>
+        <p class="hodiny-uvod">
+          Aby sa u nás každý cítil príjemne a knihy mohli slúžiť všetkým čitateľom,
+          prosíme o dodržiavanie týchto základných pravidiel.
+        </p>
+
+        <section class="poriadok-sekcia" aria-labelledby="navsteva-nadpis">
+          <h2 id="navsteva-nadpis">Návšteva knižnice</h2>
+          <ul>
+            <li>V priestoroch knižnice sa správajte ohľaduplne a rešpektujte ostatných návštevníkov.</li>
+            <li>Dodržiavajte pokyny pracovníkov knižnice a rešpektujte prevádzkové pravidlá jednotlivých priestorov.</li>
+            <li>Jedzte a pite iba na miestach, kde je to povolené. Svoje veci si majte pod dohľadom.</li>
+          </ul>
+        </section>
+
+        <section class="poriadok-sekcia" aria-labelledby="vypozicka-nadpis">
+          <h2 id="vypozicka-nadpis">Požičiavanie kníh</h2>
+          <ul>
+            <li>Pri výpožičke a vrátení kníh sa riaďte pokynmi pracovníkov knižnice.</li>
+            <li>Vypožičané knihy chráňte pred poškodením, znečistením a stratou.</li>
+            <li>Knihy vráťte v dohodnutom termíne. Ak ich potrebujete dlhšie, informujte sa o možnosti predĺženia výpožičky.</li>
+            <li>Ak sa kniha poškodí alebo stratí, oznámte to knižnici čo najskôr, aby ste sa dohodli na ďalšom postupe.</li>
+          </ul>
+        </section>
+
+        <section class="poriadok-sekcia" aria-labelledby="fond-nadpis">
+          <h2 id="fond-nadpis">Používanie knižničného fondu</h2>
+          <ul>
+            <li>S knihami a ďalšími dokumentmi zaobchádzajte šetrne. Nezapisujte do nich ani nevyberajte z nich strany.</li>
+            <li>Ak si materiál nechcete požičať, odložte ho na určené miesto alebo ho odovzdajte pracovníkovi knižnice.</li>
+            <li>Pri používaní čitárne a študijných miest udržiavajte poriadok a nerušte ostatných.</li>
+          </ul>
+        </section>
+
+        <p class="poriadok-zaver">
+          S otázkami k výpožičkám alebo pravidlám sa obráťte na <a href="kontakt.html">pracovníkov knižnice</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="hodiny-pata">
+      <a class="logo" href="index.html" aria-label="Prejsť na hlavnú stránku">
+        <img class="logo-ikona" src="img/LOGO.jpg" alt="Logo mestskej knižnice">
+      </a>
+      <a class="poriadok-kontakt" href="kontakt.html">Kontakt</a>
+    </footer>
+
+    <script>
+      const menuTlacidlo = document.querySelector(".menu-tlacidlo");
+      const hamburgerMenu = document.querySelector(".hamburger-menu");
+
+      menuTlacidlo.addEventListener("click", () => {
+        const otvorene = menuTlacidlo.getAttribute("aria-expanded") === "true";
+        menuTlacidlo.setAttribute("aria-expanded", String(!otvorene));
+        menuTlacidlo.setAttribute("aria-label", otvorene ? "Otvoriť menu" : "Zavrieť menu");
+        hamburgerMenu.hidden = otvorene;
+      });
+
+      hamburgerMenu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          hamburgerMenu.hidden = true;
+          menuTlacidlo.setAttribute("aria-expanded", "false");
+          menuTlacidlo.setAttribute("aria-label", "Otvoriť menu");
+        }
+      });
+    </script>
+  </body>
+</html>

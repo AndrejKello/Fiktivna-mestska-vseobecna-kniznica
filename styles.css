@@ -1811,10 +1811,46 @@ footer {
   box-shadow: 0 12px 28px rgba(0, 8, 20, 0.14);
 }
 
+.poriadok-panel {
+  min-height: 0;
+}
+
 .hodiny-panel h1 {
   margin: 0 0 24px;
   font-size: clamp(28px, 3vw, 34px);
   text-transform: uppercase;
+}
+
+.poriadok-sekcia {
+  margin-top: 30px;
+}
+
+.poriadok-sekcia h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.poriadok-sekcia ul {
+  margin: 0;
+  padding-left: 22px;
+  line-height: 1.65;
+}
+
+.poriadok-sekcia li + li {
+  margin-top: 6px;
+}
+
+.poriadok-zaver {
+  margin: 32px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #b5c4d1;
+  line-height: 1.6;
+}
+
+.poriadok-zaver a,
+.hodiny-pata .poriadok-kontakt {
+  color: #225b84;
+  font-weight: 700;
 }
 
 .hodiny-uvod {
